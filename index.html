@@ -1,0 +1,2945 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Καφέ Βόλτα — Online Παραγγελίες</title>
+    <meta name="description" content="Παράγγειλε online & παρέλαβε χωρίς αναμονή! 💎 1€ = 1 διαμάντι · Crepe Times μόνιμα · 🥞 3 κρέπες = +1 ΔΩΡΟ, χωρίς ημερομηνία λήξης. Φήκη Τρικάλων · 06:00–22:00">
+    <meta property="og:title" content="Καφέ Βόλτα ☕ Online Παραγγελίες & Διαμάντια">
+    <meta property="og:description" content="Ο καφές σου έτοιμος πριν φτάσεις! Μάζεψε διαμάντια. Έκπτωση 2,50€ ή 4,00€ · 🥞 3+1 ΔΩΡΟ μόνιμα · 🔮 Καφεμαντεία! Φήκη Τρικάλων · 06:00–22:00">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://t.me/coffeevolta_bot/app">
+    <meta property="og:image" content="https://volta.franklymadear.com/photo.png">
+    <meta property="og:locale" content="el_GR">
+    <meta property="og:site_name" content="Καφέ Βόλτα">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Καφέ Βόλτα ☕ Online Παραγγελίες & Διαμάντια">
+    <meta name="twitter:description" content="Παράγγειλε online & κέρδισε διαμάντια! Εξαργύρωσε σε εκπτώσεις! 3 κρέπες = +1 ΔΩΡΟ">
+    <meta name="twitter:image" content="https://volta.franklymadear.com/photo.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#5C3A21">
+    <link rel="apple-touch-icon" href="photo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700;7..72,900&family=Commissioner:wght@400;500;600;700&display=swap&subset=greek" rel="stylesheet">
+    
+    <!-- Φόρτωση Three.js από CDN για το 3D κοριτσάκι -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --paper: #FDF8F0;
+            --mocha: #5C3A21;
+            --mocha-dark: #3E2723;
+            --latte: #D4A373;
+            --ink: #2C1810;
+            --card: #FFFFFF;
+            --line: #E6D5C3;
+            --accent: #C7956D;
+            --soft: #FBF4E4;
+            --diamond: #00bcd4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Commissioner', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        body.no-scroll { overflow: hidden; }
+        
+        h1,h2,h3 { font-family: 'Literata', serif; }
+        .awning {
+            height: 14px;
+            background: repeating-linear-gradient(90deg, var(--mocha) 0 32px, var(--paper) 32px 64px);
+        }
+        header { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line); }
+        .bar {
+            max-width: 1100px; margin: 0 auto; display: flex; align-items: center;
+            justify-content: space-between; padding: 10px 16px; gap: 10px; flex-wrap: wrap;
+        }
+        .logo { display: flex; align-items: baseline; gap: 6px; text-decoration: none; color: var(--ink); }
+        .logo .name { font-family: 'Literata', serif; font-weight: 900; font-size: 1.2rem; }
+        .logo .name em { font-style: italic; color: var(--mocha); }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .points-badge { background: #e0f7fa; color: var(--ink); padding: 5px 10px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; display: flex; align-items: center; gap: 4px; border: 1px solid #b2ebf2; }
+        .points-badge span { background: var(--diamond); color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 0.7rem; }
+        .cart-btn { background: var(--mocha); color: #fff; border: none; cursor: pointer; padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: 0.85rem; }
+        
+        .hero { max-width: 1100px; margin: 0 auto; padding: 16px 16px 8px; }
+        .hero-btns-top { display: flex; flex-wrap: wrap; gap: 8px; }
+        .hero-btns-top .pricelist-btn.treat-btn { flex: 1 1 100%; }
+        .hero-btns-top .pricelist-btn { flex: 1; padding: 12px 6px; font-size: 0.95rem; border-radius: 999px; border: 2px solid var(--mocha); background: #fff; color: var(--mocha); font-weight: 700; cursor: pointer; box-shadow: 0 4px 10px rgba(92,58,33,0.06); display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; white-space: nowrap; gap: 6px; transition: transform 0.2s, background 0.2s; font-family: 'Commissioner', sans-serif; }
+        .hero-btns-top .pricelist-btn:active { transform: scale(0.98); background: var(--soft); }
+        
+        .share-banner { max-width: 1100px; margin: 6px auto; padding: 0 16px; }
+        .share-banner-inner { background: #fffcf9; border: 2px dashed #d7ccc8; border-radius: 16px; padding: 10px 14px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 12px rgba(92, 58, 33, 0.05); }
+        .share-icon { font-size: 1.8rem; line-height: 1; margin-bottom: 4px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+        .share-text { display: flex; flex-direction: column; align-items: flex-start; text-align: left; flex: 1; }
+        .share-text strong { color: var(--mocha); font-size: 1.05rem; font-family: 'Literata', serif; font-weight: 900; line-height: 1.2; }
+        .share-text span { color: var(--mocha); font-size: 0.9rem; line-height: 1.3; margin-top: 4px; }
+        .share-btn { background: #ff9800; color: #fff; border: none; border-radius: 999px; padding: 12px 24px; font-weight: 700; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(255,152,0,0.3); font-family: 'Commissioner', sans-serif; white-space: nowrap; transition: transform 0.2s; width: auto; max-width: 280px; margin-top: 0; padding: 10px 18px; }
+        .share-btn:active { transform: scale(0.95); }
+
+        .offers { max-width: 1100px; margin: 0 auto; padding: 8px 16px 4px; }
+        .offers-inner { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; -ms-overflow-style: none; }
+        .offers-inner::-webkit-scrollbar { display: none; }
+        .offer-card { flex: 0 0 auto; min-width: 115px; padding: 14px 12px; background: #FAF3E8; border: 1px solid #EADDCD; border-radius: 12px; text-align: center; box-shadow: 0 2px 6px rgba(92,58,33,0.04); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .offer-card .o-big { font-family: 'Commissioner', sans-serif; font-weight: 900; color: #5C3A21; font-size: 1.1rem; white-space: nowrap; }
+        
+        .promo-banner { max-width: 1100px; margin: 0 auto 8px; padding: 0 16px; }
+        .promo-banner-inner { position: relative; background-image: linear-gradient(rgba(92, 58, 33, 0.75), rgba(92, 58, 33, 0.85)), url('https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80'); background-size: cover; background-position: center; border-radius: 12px; padding: 14px 16px; color: #fff; text-align: center; box-shadow: 0 4px 12px rgba(92, 58, 33, 0.15); }
+        .promo-title { font-family: 'Literata', serif; font-weight: 900; font-size: 0.95rem; margin-bottom: 4px; color: #FDF8F0; text-transform: uppercase; letter-spacing: 0.5px; }
+        .promo-text { font-size: 0.75rem; font-weight: 500; color: #E6D5C3; line-height: 1.5; }
+        .promo-text strong { color: #fff; font-size: 0.85rem; font-weight: 700; }
+        
+        .entertainment-grid { max-width: 1100px; margin: 4px auto 8px; padding: 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .ent-card { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: var(--card); border: none; border-radius: 10px; text-decoration: none; color: var(--mocha-dark); font-weight: 700; font-size: 0.85rem; font-family: 'Commissioner', sans-serif; cursor: pointer; box-shadow: 0 4px 12px rgba(92, 58, 33, 0.08); transition: transform 0.2s; }
+        .ent-card:active { transform: scale(0.98); }
+        .ent-card.full { grid-column: span 2; background: linear-gradient(135deg, #fffcf9, #f7efe6); color: var(--mocha); }
+        
+        .msg-btn { display: block; background: #2AABEE; color: #fff; text-align: center; border-radius: 999px; padding: 12px; font-weight: 700; text-decoration: none; margin: 14px 0 10px; font-size: 0.95rem; border: none; width: 100%; cursor: pointer; font-family: 'Commissioner', sans-serif; }
+        .msg-btn-alt { background: transparent; color: #1a7fbc; border: 1.5px solid #2AABEE; }
+        .ev-foot .msg-btn { margin: 6px 0; padding: 10px; }
+        .ev-contact { text-align: center; font-size: 0.72rem; color: #4d4336; margin-top: 6px; }
+        .ev-sec { border-bottom: 1px solid var(--line); padding: 4px 0; }
+        .ev-sec summary { font-family: 'Literata', serif; font-weight: 900; color: var(--mocha); font-size: 0.92rem; padding: 8px 0; cursor: pointer; list-style: none; }
+        .ev-sec summary::before { content: '▸ '; }
+        .ev-sec[open] summary::before { content: '▾ '; }
+        .ev-note { font-size: 0.7rem; color: #6b5d4d; font-style: italic; margin: 6px 0; }
+        .bk-form label { display: flex; flex-direction: column; gap: 3px; font-size: 0.78rem; font-weight: 600; color: var(--mocha-dark); }
+        .bk-row { display: flex; gap: 8px; }
+        .bk-row label { flex: 1; }
+        
+        .games-box { border: 3px solid #ff9800; box-shadow: 0 10px 40px rgba(255, 152, 0, 0.4), inset 0 0 20px rgba(255, 152, 0, 0.1); background: #fffcf9; overflow: hidden; }
+        .games-head { background: linear-gradient(135deg, #ff9800, #e65100); border-bottom: none; }
+        .games-head h2 { color: #fff; text-shadow: 1px 2px 4px rgba(0,0,0,0.3); font-size: 1.2rem; }
+        .games-head .pl-close { color: #fff; text-shadow: 1px 2px 4px rgba(0,0,0,0.3); opacity: 0.9; }
+        .game-cat-title { font-family: 'Literata', serif; color: var(--mocha-dark); font-weight: 900; font-size: 1.05rem; margin: 18px 0 10px; border-bottom: 2px dashed #ffcc80; padding-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+        .game-cat-title:first-child { margin-top: 0; }
+        .game-links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .game-link-btn { background: linear-gradient(to bottom, #ffffff, #fff3e0); border: 2px solid #ffb74d; border-radius: 12px; padding: 12px 6px; text-align: center; text-decoration: none; color: var(--mocha-dark); font-weight: 700; font-size: 0.85rem; transition: all 0.15s ease-out; box-shadow: 0 5px 0 #ff9800, 0 8px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: 'Commissioner', sans-serif; position: relative; top: 0; }
+        .game-link-btn:active { top: 5px; box-shadow: 0 0 0 #ff9800, 0 2px 4px rgba(0,0,0,0.1); background: #fff3e0; }
+
+        .tg-banner { max-width: 1100px; margin: 0 auto; padding: 6px 16px 0; }
+        .tg-banner-inner { background: #e7f3fb; border: 1px solid #a9d3ee; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; display: flex; flex-direction: column; gap: 8px; }
+        .tg-btn { align-self: flex-start; background: #2AABEE; color: #fff; text-decoration: none; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 0.8rem; }
+        .tg-note { background: #e7f3fb; border: 1px solid #a9d3ee; border-radius: 8px; padding: 8px 10px; font-size: 0.75rem; margin-bottom: 10px; }
+        .tg-note a { color: #1a7fbc; font-weight: 700; }
+        
+        .a2hs { max-width: 1100px; margin: 8px auto 0; padding: 8px 12px; background: var(--mocha); color: #fff; border-radius: 10px; display: flex; align-items: center; gap: 8px; font-size: 0.8rem; margin-left: 16px; margin-right: 16px; }
+        .a2hs span { flex: 1; }
+        .a2hs-btn { background: #fff; color: var(--mocha); border: none; border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: 0.75rem; cursor: pointer; font-family: 'Commissioner', sans-serif; }
+        .a2hs-close { background: transparent; border: none; color: #e7d7c4; font-size: 1.2rem; cursor: pointer; line-height: 1; }
+        
+        .call-btn { display: inline-block; background: #fff; color: var(--mocha-dark); text-decoration: none; border-radius: 999px; padding: 8px 18px; font-weight: 700; margin-bottom: 6px; }
+        .closed-banner { max-width: 1100px; margin: 8px auto 0; padding: 0 16px; }
+        .closed-banner-inner { background: #fdecea; border: 1px solid #f5b5b0; color: #8a2f26; border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; font-weight: 600; }
+        
+        .pl-overlay { position: fixed; inset: 0; background: rgba(44,24,16,0.55); z-index: 90; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .pl-overlay.open { display: flex; }
+        .pl-box { background: var(--paper); border-radius: 12px; width: min(420px, 100%); max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.3); border: 2px solid var(--mocha); }
+        .pl-head { padding: 12px 16px; border-bottom: 2px solid var(--mocha); display: flex; align-items: center; justify-content: space-between; }
+        .pl-head h2 { font-size: 1.1rem; font-weight: 900; }
+        .pl-head em { font-style: italic; color: var(--mocha); }
+        .pl-close { border: none; background: transparent; font-size: 1.6rem; cursor: pointer; color: var(--mocha); line-height: 1; }
+        .pl-body { overflow-y: auto; padding: 10px 18px; -webkit-overflow-scrolling: touch; }
+        .pl-cat { font-family: 'Literata', serif; font-weight: 900; color: var(--mocha); font-size: 0.95rem; margin: 12px 0 4px; border-bottom: 1px solid var(--line); padding-bottom: 3px; }
+        .pl-row { display: flex; align-items: baseline; gap: 6px; font-size: 0.85rem; padding: 2px 0; }
+        .pl-row .dots { flex: 1; border-bottom: 1.5px dotted var(--latte); transform: translateY(-3px); }
+        .pl-row .price { font-weight: 700; color: var(--mocha); white-space: nowrap; }
+        .pl-note { font-size: 0.7rem; color: #6b5d4d; font-style: italic; margin-top: 2px; }
+        .pl-foot { padding: 10px 16px; border-top: 1px solid var(--line); text-align: center; font-size: 0.75rem; color: #4d4336; background: var(--soft); border-radius: 0 0 10px 10px; }
+        
+        .cats { position: sticky; top: 52px; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 0; }
+        .cats-inner { max-width: 1100px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; }
+        .cats-inner::-webkit-scrollbar { display: none; }
+        
+        .chip { flex-shrink: 0; border: 1.5px solid var(--mocha); background: var(--card); color: var(--mocha); padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 0.85rem; cursor: pointer; white-space: nowrap; transition: 0.2s; box-shadow: 0 2px 6px rgba(92, 58, 33, 0.05); }
+        .chip.active { background: var(--mocha); color: #fff; border-color: var(--mocha); box-shadow: 0 4px 10px rgba(92, 58, 33, 0.2); }
+        
+        main { max-width: 1100px; margin: 0 auto; padding: 16px; flex: 1; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        
+        .product { background: var(--card); border: none; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 4px 12px rgba(92, 58, 33, 0.08); transition: transform 0.2s; }
+        .p-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; }
+        .p-name { font-family: 'Literata', serif; font-weight: 700; font-size: 0.9rem; }
+        .fav-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; padding: 0; line-height: 1; outline: none; -webkit-tap-highlight-color: transparent; }
+        
+        .p-options select, .flavor-row select { font-size: 0.75rem; padding: 6px; border-radius: 6px; border: 1px solid var(--line); width: 100%; background: var(--soft); color: var(--ink); }
+        .flavor-row { display: flex; gap: 4px; }
+        .p-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+        .p-price { font-weight: 700; color: var(--mocha); font-size: 1.05rem; }
+        .add { border: 1.5px solid var(--mocha); background: transparent; color: var(--mocha); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-weight: 700; font-size: 0.85rem; transition: 0.2s; }
+        .add:active { background: var(--mocha); color: #fff; }
+        
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); opacity: 0; pointer-events: none; z-index: 60; transition: opacity 0.25s; }
+        .overlay.open { opacity: 1; pointer-events: auto; }
+        
+        .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 100%); background: #fff; z-index: 70; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: -4px 0 15px rgba(0,0,0,0.1); overflow: hidden; }
+        .drawer.open { transform: translateX(0); }
+        .drawer-head { padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--soft); display: flex; justify-content: space-between; align-items: center; flex: none; }
+        .drawer-head h2 { font-size: 1.1rem; }
+        .drawer-head button { background: transparent; border: none; font-size: 1.5rem; color: var(--mocha); cursor: pointer; }
+        .drawer-body { flex: 1; padding: 10px 16px 40px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        
+        .cart-hint { background: #fff3e0; color: #e65100; padding: 8px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; border: 1px dashed #ffb74d; }
+        
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+        .form-group input, .form-group select, .form-group textarea { padding: 9px; border-radius: 6px; border: 1px solid var(--line); font-family: inherit; font-size: 16px; background: #fff; }
+        .checkout { width: 100%; background: var(--mocha); color: #fff; border: none; border-radius: 999px; padding: 14px; font-weight: 700; cursor: pointer; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(92, 58, 33, 0.2); margin-top: 16px; margin-bottom: 24px; transition: opacity 0.2s; }
+        .checkout:disabled { opacity: 0.5; box-shadow: none; cursor: not-allowed; }
+        .checkout.telegram-cta { background: #2AABEE; color: #fff; box-shadow: 0 4px 12px rgba(42, 171, 238, 0.3); }
+        
+        footer { background: var(--mocha-dark); color: #e7d7c4; padding: 16px; text-align: center; font-size: 0.85rem; margin-top: auto; }
+        footer a { color: #fff; }
+        .toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 80px); background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 0.8rem; z-index: 80; opacity: 0; transition: .25s; }
+        .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+        .rewards-box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-bottom: 12px; }
+        .rewards-box h4 { font-family: 'Literata', serif; font-size: 0.85rem; margin-bottom: 6px; }
+        .reward-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; font-size: 0.8rem; }
+        .reward-row .r-cost { color: var(--mocha); font-weight: 700; white-space: nowrap; }
+        .redeem-btn { border: 1.5px solid var(--mocha); background: transparent; color: var(--mocha); border-radius: 999px; padding: 4px 12px; cursor: pointer; font-weight: 600; font-size: 0.75rem; white-space: nowrap; }
+        .redeem-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .totals { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 8px; font-size: 1.05rem; color: var(--ink); }
+        .discount-line { display: flex; justify-content: space-between; color: #2e7d32; font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; }
+        
+        .revolut-3d-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(to bottom, #212130, #14141e);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 12px 24px;
+            border-radius: 12px;
+            box-shadow: 0 6px 0 #0a0a10, 0 10px 15px rgba(0,0,0,0.2);
+            transition: all 0.15s ease-out;
+            font-family: 'Commissioner', sans-serif;
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+        .revolut-3d-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 #0a0a10, 0 2px 4px rgba(0,0,0,0.2);
+            background: #14141e;
+        }
+        .rev-logo {
+            background: #fff;
+            color: #14141e;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.9rem;
+            font-weight: 900;
+        }
+
+        /* ★★★★★ AZIRAM 3D AVATAR & SPEECH BUBBLE ★★★★★ */
+        #girl-wrapper {
+            position: fixed;
+            top: auto;
+            bottom: 24px;
+            left: 38%;
+            z-index: 9999;
+            width: 130px;
+            height: 130px;
+            cursor: grab;
+            text-decoration: none;
+            touch-action: none;
+            transition: left 2.4s cubic-bezier(0.45,0,0.55,1), top 2.4s cubic-bezier(0.45,0,0.55,1);
+        }
+        #girl-wrapper:active {
+            cursor: grabbing;
+        }
+        #girl-canvas {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+            pointer-events: none; 
+        }
+        #speech {
+            position: absolute;
+            z-index: 9998;
+            pointer-events: none;
+            font-weight: 800;
+            font-size: 14px;
+            background: #ffffff;
+            color: #333;
+            padding: 8px 14px;
+            border-radius: 16px 16px 16px 4px;
+            border: 3px solid var(--mocha);
+            box-shadow: 3px 3px 0 var(--mocha);
+            transform: translate(-50%, -108%);
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+            max-width: min(320px, 82vw);
+            min-width: 180px;
+            width: max-content;
+            white-space: normal;
+            text-align: center;
+            line-height: 1.35;
+            font-family: 'Commissioner', sans-serif;
+            top: 9%;
+            left: 50%;
+        }
+        #speech.visible {
+            opacity: 1;
+            transform: translate(-50%, -120%);
+        }
+        #speech::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -10px;
+            border-width: 12px;
+            border-style: solid;
+            border-color: var(--mocha) transparent transparent transparent;
+        }
+        #speech::before {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -7px;
+            border-width: 9px;
+            border-style: solid;
+            border-color: #ffffff transparent transparent transparent;
+            z-index: 1;
+        }
+        
+        @media (max-width: 560px) {
+            #girl-wrapper { width: 88px; height: 88px; }
+            #speech { font-size: 12.5px; max-width: min(270px, 78vw); min-width: 150px; padding: 7px 12px; }
+        }
+
+        body.no-scroll #girl-wrapper, body.no-scroll #azCustomizeBtn { opacity: 0; pointer-events: none; }
+        #girl-wrapper, #azCustomizeBtn { transition: opacity 0.25s; }
+        .p-img { width: 100%; height: 92px; object-fit: cover; border-radius: 10px; display: block; }
+        .product.soldout { opacity: 0.55; }
+        .soldout-tag { color: #c62828; font-weight: 800; font-size: 0.8rem; }
+        .search-wrap { max-width: 1100px; margin: 6px auto 0; padding: 0 16px; }
+        .search-wrap input { width: 100%; padding: 11px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font-family: inherit; font-size: 16px; }
+        #repeatOrderBtn { display: none; width: calc(100% - 32px); max-width: 1068px; margin: 8px auto 0; padding: 12px; border: none; border-radius: 999px; background: #2e7d32; color: #fff; font-weight: 800; font-size: 0.95rem; cursor: pointer; font-family: inherit; }
+
+        /* ★★★ Aziram customize button & panel ★★★ */
+        #azCustomizeBtn {
+            position: fixed;
+            left: 12px;
+            bottom: 12px;
+            z-index: 9999;
+            background: var(--mocha);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-weight: 700;
+            font-size: 13px;
+            box-shadow: 0 3px 0 var(--mocha-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Commissioner', sans-serif;
+        }
+        #azCustomizeBtn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mocha-dark); }
+
+        #azPanel {
+            position: fixed;
+            inset: 0;
+            background: rgba(44, 24, 16, 0.55);
+            z-index: 10000;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        #azPanel.open { display: flex; }
+        #azPanelCard {
+            background: var(--card);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 24px 24px 0 0;
+            padding: 18px 18px 14px;
+            max-height: 78vh;
+            overflow-y: auto;
+        }
+        #azPanelCard h3 { margin-bottom: 12px; }
+        .az-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+        .az-tab {
+            flex: 1;
+            min-width: 72px;
+            padding: 8px 4px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--soft);
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .az-tab.active { background: var(--mocha); color: #fff; border-color: var(--mocha); }
+        .az-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .az-item {
+            border: 2px solid var(--line);
+            border-radius: 14px;
+            padding: 10px 4px;
+            text-align: center;
+            background: var(--soft);
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .az-item.selected { border-color: var(--mocha); background: #fff; box-shadow: 0 0 0 2px var(--accent) inset; }
+        .az-item .ic { font-size: 26px; display: block; margin-bottom: 4px; }
+        #azCloseBtn {
+            margin-top: 14px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 14px;
+            border: none;
+            background: var(--mocha);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Commissioner', sans-serif;
+        }
+    </style>
+</head>
+<body>
+<div class="awning"></div>
+<header>
+    <div class="bar">
+        <a class="logo" href="#"><span class="name">Καφέ <em>Βόλτα</em></span></a>
+        <div class="header-actions">
+            <div class="points-badge" id="pointsDisplay">💎 <span id="pointsValue">0</span> διαμάντια</div>
+            <button class="cart-btn" id="openCart">🧺 Καλάθι <span id="cartCount">0</span></button>
+        </div>
+    </div>
+</header>
+
+<div class="a2hs" id="a2hsBanner" style="display:none;">
+    <span>📲 Βάλε το <strong>Καφέ Βόλτα</strong> στην αρχική σου οθόνη!</span>
+    <button class="a2hs-btn" id="a2hsBtn">Προσθήκη</button>
+    <button class="a2hs-close" id="a2hsClose">&times;</button>
+</div>
+
+<!-- ★ Hero Section -->
+<section class="hero">
+    <div class="hero-btns-top">
+        <button class="pricelist-btn" id="openPricelist">📋 Τιμοκατάλογος</button>
+        <button class="pricelist-btn" id="openOffers">📣 Προσφορές</button>
+        <button class="pricelist-btn treat-btn" id="openTreatInfo" style="color: #e65100; border-color: #ff9800;">🎁 Διαδικασία: πώς θα κεράσεις</button>
+    </div>
+</section>
+
+<!-- ★ Πλαίσιο για Κοινοποίηση -->
+<section class="share-banner">
+    <div class="share-banner-inner">
+        <div class="share-icon">🎁</div>
+        <div class="share-text">
+            <strong>Ζήτα από έναν φίλο σου!</strong>
+            <span>να σε κεράσει!</span>
+        </div>
+        <button class="share-btn" id="openShareModalBtn">📤 Κοινοποίηση</button>
+    </div>
+</section>
+
+<!-- ★ Αναδυόμενο παράθυρο Κοινοποίησης (Κέρασμα) -->
+<div class="pl-overlay" id="shareOverlay">
+    <div class="pl-box">
+        <div class="pl-head">
+            <h2>🎁 Ζήτα ένα <em>κέρασμα</em></h2>
+            <button class="pl-close" onclick="closeModal('shareOverlay')">&times;</button>
+        </div>
+        <div class="pl-body">
+            <div style="background: #fff3e0; padding: 14px; border-radius: 8px; margin-bottom: 16px; text-align: center; border: 1px dashed #ffb74d;">
+                <span style="font-size: 2.2rem;">☕</span>
+                <h4 style="color: #e65100; margin-top: 8px; font-family: 'Literata', serif; font-size: 1.1rem;">Διεκδίκησε το Κέρασμά σου!</h4>
+                <p style="font-size: 0.85rem; color: #6d4c41; margin-top: 4px; line-height: 1.4;">Ετοίμασε ένα προσωπικό μήνυμα και κοινοποίησέ το στα αγαπημένα σου πρόσωπα. Μόλις λάβουν την πρόσκληση, θα μπορούν να διαλέξουν τα προϊόντα και να σε κεράσουν γρήγορα και απλά!</p>
+            </div>
+            
+            <label style="font-size: 0.85rem; font-weight: 700; color: var(--mocha); display: block; margin-bottom: 6px;">Το μήνυμά σου (προαιρετικό):</label>
+            <textarea id="customShareTextModal" rows="3" style="width:100%; border:1px solid #e0e0e0; border-radius:8px; padding:12px; font-family:inherit; font-size:0.9rem; resize: vertical;" placeholder="π.χ. Έλα, κέρνα έναν καφεδάκο! 😉"></textarea>
+            <p style="font-size: 0.75rem; color: #888; margin-top: 6px; font-style: italic;">*Αν το αφήσεις κενό, θα σταλεί το δικό μας έτοιμο κείμενο.</p>
+        </div>
+        <div class="pl-foot ev-foot">
+            <button class="msg-btn" id="doShareBtn" style="background: #ff9800; color: #fff; box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3); font-size: 1rem;">📤 Αποστολή Μηνύματος</button>
+        </div>
+    </div>
+</div>
+
+<!-- ★ Τα 3 Πλαίσια των Πόντων (Διαμάντια) -->
+<section class="offers">
+    <div class="offers-inner">
+        <div class="offer-card">
+            <div class="o-big">1€ = 1 💎</div>
+        </div>
+        <div class="offer-card">
+            <div class="o-big">25 💎 = -2,50€</div>
+        </div>
+        <div class="offer-card">
+            <div class="o-big">40 💎 = -4,00€</div>
+        </div>
+    </div>
+</section>
+
+<!-- ★ Φωτογραφικό Banner Προσφορών -->
+<section class="promo-banner">
+    <div class="promo-banner-inner">
+        <div class="promo-title">Crepe Times</div>
+        <div class="promo-text">
+            <strong>3+1 ΔΩΡΟ</strong> Κρέπες (με έξτρα υλικό) · ♾️ Μόνιμη προσφορά
+        </div>
+    </div>
+</section>
+
+<!-- ★ Grid Ψυχαγωγίας & Events -->
+<section class="entertainment-grid">
+    <a class="ent-card" href="https://t.me/omenread_bot" target="_blank">🔮 Καφεμαντεία</a>
+    <button class="ent-card" id="openEvents">🎉 Εκδηλώσεις</button>
+    <button class="ent-card full" id="openGamesModal">🎮 Παίξε δωρεάν παιχνίδια και κέρδισε δώρο κάρτες</button>
+</section>
+
+<!-- ★ 3D Αναδυόμενο Παράθυρο Παιχνιδιών -->
+<div class="pl-overlay" id="gamesOverlay">
+    <div class="pl-box games-box">
+        <div class="pl-head games-head">
+            <h2>🎮 Παίξε δωρεάν παιχνίδια</h2>
+            <button class="pl-close" onclick="closeModal('gamesOverlay')">&times;</button>
+        </div>
+        <div class="pl-body games-body">
+            
+            <div class="game-cat-title">🕹️ Games</div>
+            <div class="game-links-grid">
+                <a class="game-link-btn" href="https://t.me/Franklygames_bot/chess" target="_blank"><span>♟️</span> Chess</a>
+                <a class="game-link-btn" href="https://t.me/Franklygames_bot/animals" target="_blank"><span>🦁</span> Animals</a>
+                <a class="game-link-btn" href="https://t.me/Franklygames_bot/connectfour" target="_blank"><span>🔴</span> Connect 4</a>
+                <a class="game-link-btn" href="https://t.me/Franklygames_bot/sudoku" target="_blank"><span>🔢</span> Sudoku</a>
+                <a class="game-link-btn" href="https://t.me/Franklygames_bot/balloons" target="_blank"><span>🎈</span> Balloons</a>
+                <a class="game-link-btn" href="https://t.me/crackthecodes_bot/codewords" target="_blank"><span>📝</span> Codewords</a>
+                <a class="game-link-btn" href="https://t.me/Franklygames_bot/cubes3d" target="_blank"><span>🧊</span> Cube</a>
+                <a class="game-link-btn" href="https://t.me/Franklygames_bot/drop4096aziram" target="_blank"><span>🧩</span> Drop 4096</a>
+            </div>
+
+            <div class="game-cat-title">☕ Palmistry - Coffee Reading</div>
+            <div class="game-links-grid">
+                <a class="game-link-btn" href="https://t.me/lifeline2026_bot/games" target="_blank"><span>✋</span> LifeLine</a>
+                <a class="game-link-btn" href="https://t.me/omenread_bot/omen" target="_blank"><span>🔮</span> Omen</a>
+            </div>
+
+            <div class="game-cat-title">🇬🇷 Find The Words Greece</div>
+            <div class="game-links-grid">
+                <a class="game-link-btn" href="https://t.me/crackthecodes_bot/kids" target="_blank"><span>🧒</span> Kids</a>
+                <a class="game-link-btn" href="https://t.me/crackthecodes_bot/games" target="_blank"><span>🔑</span> CrackTheCode</a>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<!-- ★ Αναδυόμενο παράθυρο: Διαδικασία Κεράσματος -->
+<div class="pl-overlay" id="treatOverlay">
+    <div class="pl-box">
+        <div class="pl-head">
+            <h2>🎁 Κέρασε έναν <em>φίλο</em></h2>
+            <button class="pl-close" onclick="closeModal('treatOverlay')">&times;</button>
+        </div>
+        <div class="pl-body">
+            <p class="ev-intro">Θέλεις να κάνεις έκπληξη σε ένα αγαπημένο σου πρόσωπο; Η διαδικασία είναι πανεύκολη!</p>
+            <div style="margin-top:12px; font-size: 0.85rem; line-height: 1.6; color: var(--mocha-dark);">
+                <p><strong>1. Διάλεξε προϊόντα:</strong> Πρόσθεσε στο καλάθι τα προϊόντα που θέλεις να κεράσεις.</p>
+                <p style="margin-top:8px;"><strong>2. Πάτα στο κουτάκι:</strong> Μέσα στο καλάθι, επέλεξε το <em>"🎁 Είναι κέρασμα / δώρο;"</em> και συμπλήρωσε το όνομα και το τηλέφωνο του φίλου σου.</p>
+                <p style="margin-top:8px;"><strong>3. Ολοκλήρωση & Πληρωμή:</strong> Πάτα "Συνέχεια για πληρωμή". Το σύστημα θα σου εμφανίσει το <strong>IRIS</strong> και τη <strong>Revolut</strong> μας για να κάνεις τη μεταφορά.</p>
+                <p style="margin-top:8px;"><strong>4. Το αναλαμβάνουμε εμείς:</strong> Μόλις λάβουμε την παραγγελία και το αποδεικτικό σου, επικοινωνούμε μαζί του για να του παραδώσουμε το κέρασμα!</p>
+            </div>
+        </div>
+        <div class="pl-foot ev-foot">
+            <button class="msg-btn" onclick="closeModal('treatOverlay');">🛒 Ξεκίνα το κέρασμα</button>
+        </div>
+    </div>
+</div>
+
+<!-- ★ Αναδυόμενος Τιμοκατάλογος -->
+<div class="pl-overlay" id="plOverlay">
+    <div class="pl-box">
+        <div class="pl-head">
+            <h2>Καφέ <em>Βόλτα</em> — Τιμοκατάλογος</h2>
+            <button class="pl-close" onclick="closeModal('plOverlay')">&times;</button>
+        </div>
+        <div class="pl-body" id="plBody"></div>
+        <div class="pl-foot">📞 2431052032 · ⏰ 06:00 – 22:00 · Φήκη Τρικάλων</div>
+    </div>
+</div>
+
+<!-- ★ Αναδυόμενο παράθυρο Προσφορών -->
+<div class="pl-overlay" id="offersOverlay">
+    <div class="pl-box">
+        <div class="pl-head">
+            <h2>📣 <em>Προσφορές</em> & Διαμάντια</h2>
+            <button class="pl-close" onclick="closeModal('offersOverlay')">&times;</button>
+        </div>
+        <div class="pl-body">
+            <div class="ev-sec">
+                <h3 style="color:var(--mocha); font-family:'Literata', serif; font-size:1rem; margin-bottom:6px;">💎 Συλλογή Διαμαντιών</h3>
+                <p class="ev-text">Μάζεψε διαμάντια με τις παραγγελίες σου (1€ = 1💎). Τα διαμάντια <strong>ΔΕΝ</strong> μηδενίζονται ποτέ. Μάζεψέ τα με τον δικό σου ρυθμό!</p>
+                
+                <div style="background:var(--soft); padding:12px; border-radius:8px; margin:10px 0; border: 1px solid var(--line);">
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700; margin-bottom:6px;">
+                        <span>Τα διαμάντια σου: <span id="modalPointsVal" style="color:var(--mocha);">0</span></span>
+                    </div>
+                    <div style="background:#e6d5c3; height:10px; border-radius:999px; overflow:hidden;">
+                        <div id="pointsProgressBar" style="background:var(--diamond); height:100%; width:0%; transition:width 0.4s ease;"></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.7rem; margin-top:4px; color:var(--mocha-dark); font-weight:600;">
+                        <span>0</span>
+                        <span>25 (2,50€)</span>
+                        <span>40 (4,00€)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ev-sec">
+                <h3 style="color:var(--mocha); font-family:'Literata', serif; font-size:1rem; margin-bottom:6px;">🎁 Crepe Times</h3>
+                <p class="ev-text">Ισχύουν αυτόματα προσθέτοντας τα προϊόντα στο καλάθι. <em>*Τα προϊόντα των προσφορών δεν αποδίδουν διαμάντια.</em></p>
+                <ul style="font-size: 0.85rem; margin-left: 18px; margin-top: 6px; color: #4d4336; line-height: 1.6;">
+                    <li><strong>3+1 Κρέπες:</strong> Στις 3 κρέπες <strong>(που έχουν επιπλέον μπισκότο ή παγωτό)</strong>, ΔΩΡΟ 1 κρέπα Σοκολάτα-Μπισκότο.</li>
+                </ul>
+                <div style="background:#e8f5e9; border:1px dashed #43a047; padding:10px; border-radius:8px; text-align:center; font-weight:700; font-size:0.85rem; color:#2e7d32; margin-top:10px;">
+                    ♾️ Η προσφορά ισχύει μόνιμα<br>
+                    <span style="font-size:1.05rem; display:block; margin-top:4px;">Χωρίς ημερομηνία λήξης — κάθε μέρα, όλο τον χρόνο!</span>
+                </div>
+            </div>
+
+            <div class="ev-sec">
+                <h3 style="color:var(--mocha); font-family:'Literata', serif; font-size:1rem; margin-bottom:6px;">⏰ Διπλά διαμάντια το απόγευμα</h3>
+                <p class="ev-text">Κάθε μέρα <strong>15:00–17:00</strong> κάθε παραγγελία δίνει <strong>διπλά διαμάντια</strong> (2💎 για κάθε 1€).</p>
+            </div>
+
+            <div class="ev-sec">
+                <h3 style="color:var(--mocha); font-family:'Literata', serif; font-size:1rem; margin-bottom:6px;">👥 Σύστησε φίλο, κερδίστε και οι δύο</h3>
+                <p class="ev-text">Στείλε το link σου σε φίλο. Στην πρώτη του παραγγελία παίρνετε <strong>+5💎 εσύ και +5💎 εκείνος</strong>.</p>
+                <p class="ev-text" id="referralLinkText" style="word-break:break-all; font-size:0.8rem; margin-top:6px;"></p>
+                <button class="msg-btn" id="copyReferralBtn" type="button" style="margin:8px 0 4px; padding:10px;">📋 Αντίγραψε το link μου</button>
+            </div>
+
+            <div class="ev-sec">
+                <h3 style="color:var(--mocha); font-family:'Literata', serif; font-size:1rem; margin-bottom:6px;">🎂 Διαμάντια γενεθλίων</h3>
+                <p class="ev-text">Βάλε την ημερομηνία γενεθλίων σου και εκείνη τη μέρα θα πάρεις <strong>+10💎 δώρο</strong> με την παραγγελία σου.</p>
+                <div style="display:flex; gap:8px; margin-top:8px;">
+                    <input type="date" id="birthdayInput" style="flex:1; padding:9px; border-radius:8px; border:1px solid var(--line); font-family:inherit; font-size:16px;">
+                    <button class="redeem-btn" id="saveBirthdayBtn" type="button">Αποθήκευση</button>
+                </div>
+                <p class="ev-text" id="birthdayMsg" style="margin-top:6px; font-size:0.8rem;"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="closed-banner" id="closedBanner" style="display:none;">
+    <div class="closed-banner-inner">🌙 Είμαστε κλειστά αυτή τη στιγμή. Ωράριο παραγγελιών: 06:00 – 22:00. Μπορείς να δεις τον κατάλογο — οι παραγγελίες ενεργοποιούνται όταν ανοίξουμε!</div>
+</div>
+
+<section class="tg-banner" id="tgBanner" style="display:none;">
+    <div class="tg-banner-inner">
+        <span>💡 Παράγγειλε μέσα από το <strong>Telegram</strong> για να λαμβάνεις επιβεβαίωση παραγγελίας και να μαζεύεις διαμάντια σε κάθε συσκευή!</span>
+        <a class="tg-btn" href="https://t.me/coffeevolta_bot/app" target="_blank">Άνοιξε το eShop στο Telegram</a>
+    </div>
+</section>
+
+<button id="repeatOrderBtn" type="button">🔁 Η συνήθης παραγγελία μου — βάλε την ξανά στο καλάθι</button>
+<div class="search-wrap"><input type="search" id="productSearch" placeholder="🔍 Ψάξε προϊόν… π.χ. freddo, κρέπα, μπύρα"></div>
+
+<nav class="cats">
+    <div class="cats-inner" id="categoryNav">
+        <div class="chip active" data-cat="all">🛒 Όλα</div>
+        <div class="chip" data-cat="favorites">❤️ Αγαπημένα</div>
+        <div class="chip" data-cat="coffee">☕ Καφέδες</div>
+        <div class="chip" data-cat="rofimata">🥤 Ροφήματα</div>
+        <div class="chip" data-cat="crepe">🥞 Κρέπες</div>
+        <div class="chip" data-cat="icecream">🍦 Παγωτό</div>
+        <div class="chip" data-cat="soft">🥤 Δροσιστικά</div>
+        <div class="chip" data-cat="icetea">🧃 Ice Tea</div>
+        <div class="chip" data-cat="juice">🍊 Χυμοί Κλιάφα</div>
+        <div class="chip" data-cat="alcohol">🍻 Ποτά - Μπύρες</div>
+    </div>
+</nav>
+
+<main><div class="grid" id="productsGrid"></div></main>
+
+<footer>
+    <p><strong>Καφέ Βόλτα</strong> – Φήκη Τρικάλων</p>
+    <p><a class="call-btn" href="tel:2431052032">📞 Κάλεσέ μας: 2431052032</a></p>
+    <p>⏰ 06:00 – 22:00</p>
+    <p>📣 <a href="https://t.me/kafevolta" target="_blank">t.me/kafevolta</a> — Νέα & Προσφορές</p>
+    <p style="margin-top:10px;"><a class="call-btn" href="https://www.google.com/maps/search/?api=1&query=%CE%9A%CE%B1%CF%86%CE%AD+%CE%92%CF%8C%CE%BB%CF%84%CE%B1+%CE%A6%CE%AE%CE%BA%CE%B7+%CE%A4%CF%81%CE%B9%CE%BA%CE%AC%CE%BB%CF%89%CE%BD" target="_blank">📍 Οδηγίες — πώς θα έρθεις</a></p>
+    <p style="margin-top:12px;">📲 Σκάναρε για παραγγελία από το κινητό σου</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=https%3A%2F%2Ft.me%2Fcoffeevolta_bot%2Fapp" alt="QR για το eShop Καφέ Βόλτα" width="150" height="150" style="background:#fff; border-radius:12px; padding:6px; margin-top:6px;" loading="lazy">
+</footer>
+
+<!-- ★ Αναδυόμενο παράθυρο Εκδηλώσεων -->
+<div class="pl-overlay" id="evOverlay">
+    <div class="pl-box">
+        <div class="pl-head">
+            <h2>🎉 Εκδηλώσεις στο Καφέ <em>Βόλτα</em></h2>
+            <button class="pl-close" onclick="closeModal('evOverlay')">&times;</button>
+        </div>
+        <div class="pl-body">
+            <p class="ev-intro">Ο ιδανικός χώρος για τις στιγμές σας! Προσεγμένος <strong>στεγασμένος χώρος 50 ατόμων</strong> και μεγάλη καταπράσινη αυλή — συνολικά άνετη φιλοξενία <strong>80+ ατόμων</strong>.</p>
+            <details class="ev-sec" open>
+                <summary>🎈 Παιδικά Πάρτυ Γενεθλίων</summary>
+                <p class="ev-text">Χαρίστε στα παιδιά σας ένα αξέχαστο πάρτυ! Μεγάλος εξωτερικός χώρος με γκαζόν, κούνιες και μεγάλο τραμπολίνο.</p>
+            </details>
+            <details class="ev-sec">
+                <summary>👧👦 Μενού για τους Μικρούς μας Φίλους</summary>
+                <p class="ev-text">🍞 <strong>Μενού 1 «Το Κλασικό»:</strong> Ζεστό τοστ με τραγανά πατατάκια</p>
+                <p class="ev-text">🍕 <strong>Μενού 2 «Pizza Party»:</strong> 2 μεγάλα κομμάτια πίτσας με πατατάκια</p>
+                <p class="ev-text">🍗 <strong>Μενού 3 «Το Χορταστικό»:</strong> Τραγανές κοτομπουκιές (4-5 τεμ.) με πατατάκια</p>
+            </details>
+            <details class="ev-sec">
+                <summary>☕ Μενού Γονέων & Συνοδών</summary>
+                <p class="ev-text">🥐 <strong>Πιατέλα Σφολιατοειδών:</strong> Ζεστά τυροπιτάκια, λουκανοπιτάκια & σπανακοπιτάκια</p>
+                <p class="ev-text">🥪 <strong>Πιατέλα Club Sandwich:</strong> Κλασικό club με πατατάκια</p>
+                <p class="ev-text">🍕 <strong>Οικογενειακή Πίτσα (8 κομ.):</strong> Χειροποίητη, Special ή Μαργαρίτα</p>
+            </details>
+            <details class="ev-sec">
+                <summary>🎤 Ομιλίες, Παρουσιάσεις & Συναντήσεις</summary>
+                <p class="ev-text">🔑 <strong>Επιλογή 1 — Ενοικίαση (50–70€):</strong> Αποκλειστική χρήση του στεγασμένου χώρου χωρίς δέσμευση κατανάλωσης.</p>
+                <p class="ev-text">🤝 <strong>Επιλογή 2 — Δωρεάν Παραχώρηση:</strong> Δωρεάν χώρος με ελάχιστη κατανάλωση ενός είδους ανά άτομο.</p>
+            </details>
+            <p class="ev-note">ℹ️ Τα διαμάντια επιβράβευσης δεν ισχύουν στις εκδηλώσεις.</p>
+        </div>
+        <div class="pl-foot ev-foot">
+            <button class="msg-btn bk-open" id="openBooking">📝 Αίτημα Κράτησης</button>
+            <a class="msg-btn msg-btn-alt" href="https://t.me/kafevolta?direct" target="_blank">💬 Στείλε μας μήνυμα</a>
+            <div class="ev-contact">📞 2431052032 · ⏰ 06:00 – 22:00 · Φήκη Τρικάλων</div>
+        </div>
+    </div>
+</div>
+
+<!-- ★ Φόρμα Αιτήματος Κράτησης -->
+<div class="pl-overlay" id="bkOverlay">
+    <div class="pl-box">
+        <div class="pl-head">
+            <h2>📝 Αίτημα <em>Κράτησης</em></h2>
+            <button class="pl-close" onclick="closeModal('bkOverlay')">&times;</button>
+        </div>
+        <div class="pl-body" id="bkBody">
+            <div class="form-group bk-form">
+                <label>Είδος εκδήλωσης
+                    <select id="bkType">
+                        <option value="Παιδικό πάρτυ γενεθλίων">🎈 Παιδικό πάρτυ γενεθλίων</option>
+                        <option value="Φιλική / κοινωνική συγκέντρωση">🤝 Φιλική / κοινωνική συγκέντρωση</option>
+                        <option value="Ομιλία / Παρουσίαση / Σεμινάριο">🎤 Ομιλία / Παρουσίαση / Σεμινάριο</option>
+                    </select>
+                </label>
+                <label>Ημερομηνία
+                    <input type="date" id="bkDate">
+                </label>
+                <label>Επιθυμητή ώρα
+                    <input type="time" id="bkTime">
+                </label>
+                <div class="bk-row">
+                    <label>Παιδιά
+                        <input type="number" id="bkKids" min="0" placeholder="π.χ. 15">
+                    </label>
+                    <label>Ενήλικες
+                        <input type="number" id="bkAdults" min="0" placeholder="π.χ. 20">
+                    </label>
+                </div>
+                <label id="bkMenuWrap">Ενδιαφέρον για παιδικό μενού
+                    <select id="bkMenu">
+                        <option value="Θα το δούμε μαζί">Θα το δούμε μαζί</option>
+                        <option value="Μενού 1 «Το Κλασικό»">🍞 Μενού 1 «Το Κλασικό»</option>
+                        <option value="Μενού 2 «Pizza Party»">🍕 Μενού 2 «Pizza Party»</option>
+                        <option value="Μενού 3 «Το Χορταστικό»">🍗 Μενού 3 «Το Χορταστικό»</option>
+                        <option value="Συνδυασμός μενού">Συνδυασμός μενού</option>
+                    </select>
+                </label>
+                <label id="bkSpaceWrap" style="display:none;">Επιλογή φιλοξενίας
+                    <select id="bkSpace">
+                        <option value="Δωρεάν παραχώρηση (με κατανάλωση)">🤝 Δωρεάν παραχώρηση (με κατανάλωση)</option>
+                        <option value="Ενοικίαση χώρου (50–70€)">🔑 Ενοικίαση χώρου (50–70€)</option>
+                    </select>
+                </label>
+                <label>Ονοματεπώνυμο *
+                    <input type="text" id="bkName" placeholder="Το όνομά σας">
+                </label>
+                <label>Τηλέφωνο *
+                    <input type="tel" id="bkPhone" placeholder="Για να επικοινωνήσουμε μαζί σας">
+                </label>
+                <label>Σχόλια / λεπτομέρειες
+                    <textarea id="bkComment" placeholder="Ό,τι άλλο θέλετε να μας πείτε..."></textarea>
+                </label>
+                <button class="msg-btn" id="bkSubmit">📨 Αποστολή αιτήματος</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Συρτάρι Καλαθιού -->
+<aside class="drawer" id="drawer">
+    <div class="drawer-head">
+        <h2>Το καλάθι σου</h2>
+        <button onclick="closeModal('drawer', true)">&times;</button>
+    </div>
+    
+    <div class="drawer-body">
+        <div id="cartBody"></div>
+        
+        <div id="drawerFoot" style="display:none;">
+            <div id="rewardsArea"></div>
+
+            <div class="discount-line" id="discountLine" style="display:none;"><span>🎁 Έκπτωση δώρου</span><span id="discountValue"></span></div>
+            <div class="discount-line" id="extraDiscountLine" style="display:none; color:#e65100;"><span>🎁 Προσφορά</span><span id="extraDiscountValue"></span></div>
+            <div class="discount-line" id="feeLine" style="display:none; color:#c62828;"><span>💳 Έξοδα Συναλλαγής</span><span id="feeValue"></span></div>
+            <div class="discount-line" id="tipLine" style="display:none; color:var(--mocha);"><span>💖 Φιλοδώρημα</span><span id="tipValue"></span></div>
+            <div class="totals"><span>Σύνολο</span><span id="cartTotal">0,00 €</span></div>
+
+            <div class="reward-note" id="rewardNote" style="display:none; font-size: 0.8rem; margin-bottom: 10px; color: #4d4336;">🎁 Θα κερδίσεις <strong id="earnedPoints">0</strong> 💎 <span id="doublePointsNote" style="display:none; color:#2e7d32; font-weight:800;">(⏰ διπλά διαμάντια 15:00–17:00!)</span></div>
+            
+            <div class="form-group">
+                <label style="display:flex; align-items:center; gap:8px; font-weight:700; color:var(--mocha); font-size:0.95rem; margin-bottom: 4px; cursor:pointer;">
+                    <input type="checkbox" id="isTreat" style="width:20px; height:20px; accent-color:var(--mocha);"> 🎁 Είναι κέρασμα / δώρο;
+                </label>
+                
+                <div id="treatFields" style="display:none; flex-direction:column; gap:8px; background:#fff3e0; border:1px dashed #ffb74d; padding:10px; border-radius:8px; margin-bottom:8px;">
+                    <span style="font-size:0.8rem; color:#e65100; font-weight:700;">Στοιχεία Παραλήπτη (Αυτόν που κερνάς):</span>
+                    <input type="text" id="treatName" placeholder="Όνομα Παραλήπτη *">
+                    <input type="tel" id="treatPhone" placeholder="Τηλέφωνο Παραλήπτη *">
+                    
+                    <label style="font-weight:600; font-size:0.8rem; color:var(--mocha); margin-bottom:-4px;">Ημερομηνία παράδοσης *</label>
+                    <input type="date" id="treatDate">
+                    
+                    <label style="font-weight:600; font-size:0.8rem; color:var(--mocha); margin-bottom:-4px;">Ώρα παράδοσης *</label>
+                    <input type="time" id="treatTime">
+
+                    <span style="font-size:0.8rem; color:var(--mocha); font-weight:700;">Πώς θα το πάρει;</span>
+                    <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer;">
+                        <input type="radio" name="treatDelivery" value="pickup" checked style="width:16px; height:16px; accent-color:var(--mocha);">
+                        🏪 Θα περάσει να το πάρει από το κατάστημα
+                    </label>
+                    <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer;">
+                        <input type="radio" name="treatDelivery" value="delivery" style="width:16px; height:16px; accent-color:var(--mocha);">
+                        🛵 Παράδοση στη διεύθυνσή του
+                    </label>
+                    <input type="text" id="treatAddress" placeholder="Διεύθυνση παράδοσης *" style="display:none;">
+
+                    <textarea id="treatMessage" placeholder="Ευχή / Μήνυμα (π.χ. Χρόνια πολλά!)" rows="2"></textarea>
+                    
+                    <span style="font-size:0.8rem; color:var(--mocha); font-weight:700; margin-top:8px;">Τρόπος Πληρωμής:</span>
+                    <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer;">
+                        <input type="radio" name="payMethod" value="iris" checked style="width:16px; height:16px; accent-color:var(--mocha);"> 
+                        <strong>IRIS</strong>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer;">
+                        <input type="radio" name="payMethod" value="revolut" style="width:16px; height:16px; accent-color:var(--mocha);"> 
+                        <strong>Revolut</strong>
+                    </label>
+                </div>
+
+                <div id="customerFieldsTitle" style="font-weight:700; font-size:0.9rem; margin-top:10px; display:none;">👤 Στοιχεία αυτού που κερνάει</div>
+
+                <input type="text" id="nameField" placeholder="Το Ονοματεπώνυμό σου *">
+                <input type="tel" id="phoneField" placeholder="Το Τηλέφωνό σου *">
+                <textarea id="commentField" placeholder="Σχόλιο για την παραγγελία" rows="2"></textarea>
+                
+                <div id="alcoholConfirm" style="display:none; margin-bottom:12px; background:#fdecea; border:1px dashed #c62828; padding:10px; border-radius:8px;">
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; font-weight:700; color:#8a2f26; cursor:pointer;">
+                        <input type="checkbox" id="alcoholAgeCheck" style="width:20px; height:20px; accent-color:#c62828;">
+                        🔞 Επιβεβαιώνω ότι είμαι άνω των 18 ετών
+                    </label>
+                </div>
+
+                <div id="standardPayFields" style="margin-bottom: 12px; background: #f0f4f8; padding: 10px; border-radius: 8px; border: 1px dashed #90caf9;">
+                    <span style="font-size:0.85rem; color:#1565c0; font-weight:700;">Τρόπος Πληρωμής (Παραλαβή από το κατάστημα):</span>
+                    <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer; margin-top:6px;">
+                        <input type="radio" name="stdPayMethod" value="store" checked style="width:16px; height:16px; accent-color:#1565c0;"> 
+                        <strong>Πληρωμή στο κατάστημα</strong> (Μετρητά / IRIS)
+                    </label>
+                </div>
+
+                <div style="margin-bottom: 12px; background: #fffcf9; padding: 10px; border-radius: 8px; border: 1px dashed var(--mocha);">
+                    <label style="font-size:0.85rem; font-weight:700; color:var(--mocha); display:block; margin-bottom:6px;">💖 Φιλοδώρημα (Προαιρετικό):</label>
+                    <select id="tipAmount" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--line); background:#fff; font-family:inherit; font-size:16px;" onchange="updateCart()">
+                        <option value="0">Χωρίς φιλοδώρημα</option>
+                        <option value="0.50">0,50 €</option>
+                        <option value="1.00">1,00 €</option>
+                        <option value="1.50">1,50 €</option>
+                        <option value="2.00">2,00 €</option>
+                        <option value="3.00">3,00 €</option>
+                        <option value="5.00">5,00 €</option>
+                    </select>
+                </div>
+
+                <select id="timeField">
+                    <option value="Σε 5 λεπτά">Παραλαβή σε 5'</option>
+                    <option value="Σε 10 λεπτά" selected>Παραλαβή σε 10'</option>
+                    <option value="Σε 15 λεπτά">Παραλαβή σε 15'</option>
+                    <option value="Σε 20 λεπτά">Παραλαβή σε 20'</option>
+                    <option value="Σε 30 λεπτά">Παραλαβή σε 30'</option>
+                </select>
+            </div>
+            
+            <button class="checkout" id="checkout" disabled>Ολοκλήρωση παραγγελίας</button>
+        </div>
+    </div>
+</aside>
+
+<!-- ★ AZIRAM — 3D AVATAR που τριγυρίζει σε όλη τη σελίδα ★ -->
+<a id="girl-wrapper" aria-label="Μίλησε με την Aziram στο Telegram">
+    <canvas id="girl-canvas"></canvas>
+    <div id="speech"><span id="speechText">Καλώς ήρθατε!</span></div>
+</a>
+<button type="button" id="azCustomizeBtn">🎨 Aziram</button>
+
+<div id="azPanel">
+    <div id="azPanelCard">
+        <h3>🎨 Προσάρμοσε την Aziram</h3>
+        <div class="az-tabs" id="azTabs">
+            <div class="az-tab active" data-tab="pet_hair">💇 Μαλλιά</div>
+            <div class="az-tab" data-tab="pet_clothes">👗 Ρούχα</div>
+            <div class="az-tab" data-tab="pet_shoes">👟 Παπούτσια</div>
+            <div class="az-tab" data-tab="pet_props">🎈 Αξεσουάρ</div>
+        </div>
+        <div class="az-grid" id="azGrid"></div>
+        <button id="azCloseBtn">Κλείσιμο</button>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    window.isSuccessScreen = false;
+
+    // === ΑΝΙΧΝΕΥΣΗ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ===
+    const tgApp = window.Telegram?.WebApp;
+    const tgUser = tgApp?.initDataUnsafe?.user;
+    const isInTelegram = !!tgUser;
+
+    // ★★★ ΡΥΘΜΙΣΕΙΣ ΚΑΤΑΣΤΗΜΑΤΟΣ — άλλαξέ τες εύκολα από εδώ ★★★
+    const SHOP_CONFIG = {
+        openHour: 6, closeHour: 22,
+        doublePointsFrom: 15, doublePointsTo: 17,   // διπλά διαμάντια 15:00–17:00
+        referralBonus: 5, birthdayBonus: 10,
+        soldOut: [],                                  // π.χ. ['crepa-bueno', 'granita'] = εξαντλήθηκαν
+        specialHours: {                               // '2026-12-25': null = κλειστά, ή [9, 14] = 09:00–14:00
+            // '2026-12-25': null,
+            // '2027-01-01': [9, 14],
+        }
+    };
+    function validPhone(v) {
+        const d = String(v || '').replace(/[^0-9]/g, '').replace(/^30(?=\d{10}$)/, '');
+        return /^(2\d{9}|69\d{8})$/.test(d);
+    }
+    function pointsMultiplier(d = new Date()) {
+        const h = d.getHours();
+        return (h >= SHOP_CONFIG.doublePointsFrom && h < SHOP_CONFIG.doublePointsTo) ? 2 : 1;
+    }
+    function dateKey(d) {
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+    function openHoursFor(d) {
+        const k = dateKey(d);
+        if (Object.prototype.hasOwnProperty.call(SHOP_CONFIG.specialHours, k)) return SHOP_CONFIG.specialHours[k];
+        return [SHOP_CONFIG.openHour, SHOP_CONFIG.closeHour];
+    }
+    // Σύσταση φίλου: κράτα ποιος τον έστειλε (start_param = ref_<id>)
+    const LS_REFERRER = 'kv_referrer', LS_BIRTHDAY = 'kv_birthday', LS_LAST_ORDER = 'kv_last_order';
+    (function captureReferrer() {
+        try {
+            const sp = window.Telegram?.WebApp?.initDataUnsafe?.start_param
+                || new URLSearchParams(location.search).get('tgWebAppStartParam') || '';
+            const m = String(sp).match(/^ref_(\d+)$/);
+            if (m && (!tgUser || String(tgUser.id) !== m[1])) localStorage.setItem(LS_REFERRER, m[1]);
+        } catch (e) {}
+    })();
+    function myReferralLink() {
+        return tgUser ? 'https://t.me/coffeevolta_bot/app?startapp=ref_' + tgUser.id
+                      : 'https://t.me/coffeevolta_bot/app';
+    }
+    function isBirthdayToday() {
+        const b = localStorage.getItem(LS_BIRTHDAY);
+        if (!b) return false;
+        const now = new Date();
+        return b.slice(5) === String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+    }
+
+    const PRODUCTS = [
+        { id: 'ellinikos', n: "Ελληνικός Μονός", p: 1.50, cat: 'coffee', sugar: true },
+        { id: 'ellinikos2', n: "Ελληνικός Διπλός", p: 1.50, cat: 'coffee', sugar: true },
+        { id: 'nescafe', n: "Nescafé", p: 1.50, cat: 'coffee', sugar: true },
+        { id: 'gallikos', n: "Γαλλικός", p: 1.50, cat: 'coffee', sugar: true },
+        { id: 'sokolata', n: "Σοκολάτα", p: 1.50, cat: 'coffee', sugar: true },
+        { id: 'tsai', n: "Τσάι", p: 1.50, cat: 'coffee', sugar: true },
+        { id: 'kakao', n: "Κακάο", p: 1.50, cat: 'coffee', sugar: true },
+        { id: 'espresso', n: "Espresso", p: 1.50, cat: 'coffee', sugar: true },
+        { id: 'espresso2', n: "Espresso Διπλός", p: 2.00, cat: 'coffee', sugar: true },
+        { id: 'frappe', n: "Frappe", p: 1.50, cat: 'coffee', sugar: true },
+        { id: 'cappuccino', n: "Cappuccino", p: 2.00, cat: 'coffee', sugar: true },
+        { id: 'freddo', n: "Freddo Espresso", p: 2.00, cat: 'coffee', sugar: true },
+        { id: 'freddocap', n: "Freddo Cappuccino", p: 2.00, cat: 'coffee', sugar: true },
+        { id: 'latte', n: "Latte", p: 2.00, cat: 'coffee', sugar: true },
+        { id: 'sokolatavien', n: "Σοκολάτα Βιεννουά", p: 2.20, cat: 'coffee', sugar: true },
+        
+        { id: 'granita', n: "Γρανίτα", p: 1.50, cat: 'rofimata', isDrinkFlavors: true, flavList: ['Φράουλα', 'Καρπούζι', 'Λεμόνι'] },
+        { id: 'milkshake', n: "Milkshake", p: 2.00, cat: 'rofimata', isDrinkFlavors: true, flavList: ['Βανίλια', 'Σοκολάτα', 'Φράουλα'] },
+
+        { id: 'cola', n: "Coca Cola", p: 1.50, cat: 'soft' },
+        { id: 'portokalada', n: "Πορτοκαλάδα", p: 1.50, cat: 'soft' },
+        { id: 'lemonada', n: "Λεμονάδα", p: 1.50, cat: 'soft' },
+        { id: 'soda', n: "Σόδα", p: 1.50, cat: 'soft' },
+        { id: 'gazoza', n: "Γκαζόζα", p: 1.50, cat: 'soft' },
+        { id: 'vyssinada', n: "Βυσσινάδα", p: 1.50, cat: 'soft' },
+        { id: 'icetea-lemoni', n: "Ice Tea Λεμόνι", p: 1.50, cat: 'icetea' },
+        { id: 'icetea-rodakino', n: "Ice Tea Ροδάκινο", p: 1.50, cat: 'icetea' },
+        { id: 'xymos-portokali', n: "Χυμός Πορτοκάλι", p: 1.50, cat: 'juice' },
+        { id: 'xymos-rodakino', n: "Χυμός Ροδάκινο", p: 1.50, cat: 'juice' },
+        { id: 'xymos-anameiktos', n: "Χυμός Ανάμεικτος", p: 1.50, cat: 'juice' },
+        { id: 'xymos-vyssino', n: "Χυμός Βύσσινο", p: 1.50, cat: 'juice' },
+        { id: 'crepa-sok', n: "Κρέπα Σοκολάτα", p: 2.70, cat: 'crepe', crepe: true },
+        { id: 'crepa-fraoula', n: "Κρέπα Φράουλα", p: 2.70, cat: 'crepe', crepe: true },
+        { id: 'crepa-bueno', n: "Κρέπα Bueno", p: 2.70, cat: 'crepe', crepe: true },
+        { id: 'icecone', n: "Παγωτό Χωνάκι (🍦)", p: 1.50, cat: 'icecream' },
+        { id: 'icecup', n: "Παγωτό Κύπελλο (🍧)", p: 1.50, cat: 'icecream' },
+        
+        { id: 'whiskey', n: "Ουίσκι", p: 4.00, cat: 'alcohol' },
+        { id: 'beer-can-500', n: "Μπύρα κουτί 500ml", p: 2.50, cat: 'alcohol' },
+        { id: 'beer-draft-500', n: "Βαρελίσια 500 ml", p: 3.00, cat: 'alcohol' },
+        { id: 'beer-draft-330', n: "Βαρελίσια 330 ml", p: 2.50, cat: 'alcohol' },
+        { id: 'wine-330', n: "Κρασί 330ml", p: 1.50, cat: 'alcohol' }
+    ];
+    
+    const CAT_NAMES = {
+        coffee: '☕ Καφέδες',
+        rofimata: '🥤 Ροφήματα',
+        soft: '🥤 Δροσιστικά',
+        icetea: '🧃 Ice Tea',
+        juice: '🍊 Χυμοί',
+        crepe: '🥞 Κρέπες',
+        icecream: '🍦 Παγωτό',
+        alcohol: '🍻 Ποτά - Μπύρες'
+    };
+    const FLAVORS = ['Βανίλια', 'Σοκολάτα', 'Φράουλα', 'Μπανάνα', 'Στρατσιατέλα', 'Καϊμάκι'];
+
+    const REWARDS = [
+        { id: 'discount-250', name: 'Έκπτωση 2,50€', cost: 25, value: 2.50 },
+        { id: 'discount-400', name: 'Έκπτωση 4,00€', cost: 40, value: 4.00 }
+    ];
+    
+    const redeemed = new Map();
+    function redeemedCostTotal() {
+        let c = 0; redeemed.forEach((qty, id) => { const r = REWARDS.find(x => x.id === id); if (r) c += r.cost * qty; });
+        return c;
+    }
+    function redeemedValueTotal() {
+        let v = 0; redeemed.forEach((qty, id) => { const r = REWARDS.find(x => x.id === id); if (r) v += r.value * qty; });
+        return v;
+    }
+    function redeemedList() {
+        const out = [];
+        redeemed.forEach((qty, id) => { const r = REWARDS.find(x => x.id === id); if (r) out.push({ ...r, qty }); });
+        return out;
+    }
+
+    const euro = v => v.toFixed(2).replace('.', ',') + ' €';
+    const cart = new Map();
+
+    const LS_NAME = 'kv_name', LS_PHONE = 'kv_phone', LS_POINTS = 'kv_points', LS_FAVS = 'kv_favs';
+
+    document.getElementById('isTreat').addEventListener('change', function() {
+        const isTreatChecked = this.checked;
+        document.getElementById('treatFields').style.display = isTreatChecked ? 'flex' : 'none';
+        document.getElementById('customerFieldsTitle').style.display = isTreatChecked ? 'block' : 'none';
+        document.getElementById('timeField').style.display = isTreatChecked ? 'none' : 'block';
+        document.getElementById('standardPayFields').style.display = isTreatChecked ? 'none' : 'block';
+        updateCart();
+    });
+
+    document.querySelectorAll('input[name="payMethod"]').forEach(radio => {
+        radio.addEventListener('change', updateCart);
+    });
+
+    document.querySelectorAll('input[name="stdPayMethod"]').forEach(radio => {
+        radio.addEventListener('change', updateCart);
+    });
+
+    window.handleIrisPayment = function() {
+        navigator.clipboard.writeText('126559439').then(() => {
+            alert('Παρακαλώ πηγαίνετε στην τράπεζα σας και πληρώστε μέσω IRIS.\nΤο ΑΦΜ αντιγράφηκε, εσείς κάντε απλώς επικόλληση στο πλαίσιο IRIS της τράπεζάς σας.\nΑΦΜ: 126559439');
+            showToast('Το ΑΦΜ αντιγράφηκε!');
+        }).catch(() => {
+            alert('Παρακαλώ πηγαίνετε στην τράπεζα σας και πληρώστε μέσω IRIS.\nΑΦΜ: 126559439');
+        });
+    }
+
+    function openModal(id, isDrawer = false) {
+        document.getElementById(id).classList.add('open');
+        if (isDrawer) document.getElementById('overlay').classList.add('open');
+        document.body.classList.add('no-scroll');
+    }
+    
+    window.closeModal = function(id, isDrawer = false) {
+        document.getElementById(id).classList.remove('open');
+        if (isDrawer) {
+            document.getElementById('overlay').classList.remove('open');
+            if (window.isSuccessScreen) {
+                window.isSuccessScreen = false;
+                updateCart();
+            }
+        }
+        document.body.classList.remove('no-scroll');
+    };
+
+    ['plOverlay', 'offersOverlay', 'evOverlay', 'bkOverlay', 'treatOverlay', 'shareOverlay', 'gamesOverlay'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', e => { if (e.target === el) closeModal(id); });
+    });
+    document.getElementById('overlay').addEventListener('click', () => closeModal('drawer', true));
+
+    // --- ΕΔΩ ΕΙΝΑΙ ΟΙ ΑΛΛΑΓΕΣ ΓΙΑ ΤΗΝ AZIRAM ---
+    document.getElementById('openTreatInfo').onclick = () => {
+        openModal('treatOverlay');
+        if (window.azSpeak) window.azSpeak("Κέρασε τους φίλους σου εύκολα και γρήγορα! 🎁", 4000);
+    };
+
+    function getFavs() { return JSON.parse(localStorage.getItem(LS_FAVS) || '[]'); }
+    function toggleFav(id) {
+        let favs = getFavs();
+        if (favs.includes(id)) favs = favs.filter(x => x !== id);
+        else favs.push(id);
+        localStorage.setItem(LS_FAVS, JSON.stringify(favs));
+    }
+
+    // ★ Crepe Times: μόνιμη προσφορά, χωρίς ημερομηνία λήξης.
+
+    function loadData() {
+        let savedName = localStorage.getItem(LS_NAME);
+        if (!savedName && tgUser && tgUser.first_name) {
+            savedName = tgUser.first_name + (tgUser.last_name ? ' ' + tgUser.last_name : '');
+        }
+        document.getElementById('nameField').value = savedName || '';
+        document.getElementById('phoneField').value = localStorage.getItem(LS_PHONE) || '';
+        updatePointsDisplay();
+    }
+
+    function saveData() {
+        const n = document.getElementById('nameField').value.trim();
+        const p = document.getElementById('phoneField').value.trim();
+        if (n) localStorage.setItem(LS_NAME, n);
+        if (p) localStorage.setItem(LS_PHONE, p);
+    }
+    function getPoints() { return parseFloat(localStorage.getItem(LS_POINTS) || '0'); }
+    function setPoints(v) { localStorage.setItem(LS_POINTS, Math.max(0, v)); updatePointsDisplay(); }
+    
+    function updatePointsDisplay() {
+        const pts = getPoints();
+        const displayPts = pts % 1 === 0 ? pts : pts.toFixed(1);
+        
+        document.getElementById('pointsValue').textContent = displayPts;
+        document.getElementById('pointsDisplay').style.display = pts > 0 ? 'flex' : 'none';
+
+        const modalPts = document.getElementById('modalPointsVal');
+        const bar = document.getElementById('pointsProgressBar');
+        if (modalPts) modalPts.textContent = displayPts;
+        if (bar) {
+            const pct = Math.min(100, (pts / 40) * 100);
+            bar.style.width = pct + '%';
+        }
+    }
+
+    let currentCat = 'all';
+    let searchQuery = '';
+
+    function buildPricelist() {
+        const order = ['coffee', 'rofimata', 'crepe', 'icecream', 'soft', 'icetea', 'juice', 'alcohol'];
+        let html = '';
+        order.forEach(cat => {
+            const items = PRODUCTS.filter(p => p.cat === cat);
+            if (!items.length) return;
+            html += `<div class="pl-cat">${CAT_NAMES[cat].replace(/[^A-Za-zΑ-Ωα-ωά-ώί-ίύ-ύό-όέ-έή-ή ]/g, '')}</div>`;
+            
+            if (cat === 'alcohol') {
+                html += `<div class="pl-note" style="color:#d32f2f; font-weight:bold; margin-bottom: 6px;">⚠️ Απαγορεύεται η κατανάλωση αλκοόλ σε άτομα κάτω των 18 ετών.</div>`;
+            }
+
+            items.forEach(p => {
+                html += `<div class="pl-row"><span>${p.n}</span><span class="dots"></span><span class="price">${euro(p.p)}</span></div>`;
+            });
+            if (cat === 'coffee') html += `<div class="pl-note">Όλα τα ροφήματα: σκέτο, μέτριο ή γλυκό</div>`;
+            if (cat === 'crepe') html += `<div class="pl-note">+0,50€ μπισκότο · +0,50€ μπάλα παγωτό (σοκολάτα ή βανίλια)</div>`;
+            if (cat === 'icecream') html += `<div class="pl-note">Γεύσεις: ${FLAVORS.join(', ')}</div>`;
+            if (cat === 'rofimata') html += `<div class="pl-note">Επιλογή γεύσης κατά την παραγγελία</div>`;
+        });
+        html += `<div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.75rem; color: #6b5d4d; text-align: center;">Στις τιμές συμπεριλαμβάνονται όλες οι νόμιμες επιβαρύνσεις και ο Φ.Π.Α. (13% ή 24% ανάλογα με το είδος).</div>`;
+        document.getElementById('plBody').innerHTML = html;
+    }
+    
+    document.getElementById('openPricelist').onclick = () => { buildPricelist(); openModal('plOverlay'); };
+    
+    // --- ΕΔΩ ΕΙΝΑΙ ΟΙ ΑΛΛΑΓΕΣ ΓΙΑ ΤΗΝ AZIRAM ---
+    document.getElementById('openOffers').onclick = () => {
+        openModal('offersOverlay');
+        if (window.azSpeak) window.azSpeak("Δες το Crepe Times και μάζεψε διαμάντια! 📣", 4000);
+    };
+    
+    // --- ΕΔΩ ΕΙΝΑΙ ΟΙ ΑΛΛΑΓΕΣ ΓΙΑ ΤΗΝ AZIRAM ---
+    document.getElementById('openEvents').onclick = () => {
+        openModal('evOverlay');
+        if (window.azSpeak) window.azSpeak("Κλείσε το δικό σου παιδικό πάρτυ ή εκδήλωση! 🎉", 4000);
+    };
+    
+    // --- ΕΔΩ ΕΙΝΑΙ ΟΙ ΑΛΛΑΓΕΣ ΓΙΑ ΤΗΝ AZIRAM ---
+    document.getElementById('openCart').onclick = () => {
+        openModal('drawer', true);
+        if (window.azSpeak) window.azSpeak("Δες τι έχεις βάλει στο καλάθι! Μην ξεχάσεις το φιλοδώρημα! 💖", 4000);
+    };
+    
+    // --- ΕΔΩ ΕΙΝΑΙ ΟΙ ΑΛΛΑΓΕΣ ΓΙΑ ΤΗΝ AZIRAM ---
+    document.getElementById('openBooking').onclick = () => { 
+        closeModal('evOverlay'); 
+        openModal('bkOverlay');
+        if (window.azSpeak) window.azSpeak("Συμπλήρωσε τα στοιχεία σου για να κάνουμε την κράτηση! 📝", 4000);
+    };
+
+    const openGamesBtn = document.getElementById('openGamesModal');
+    if (openGamesBtn) {
+        // --- ΕΔΩ ΕΙΝΑΙ ΟΙ ΑΛΛΑΓΕΣ ΓΙΑ ΤΗΝ AZIRAM ---
+        openGamesBtn.onclick = () => {
+            openModal('gamesOverlay');
+            if (window.azSpeak) window.azSpeak("Παίξε δωρεάν παιχνίδια και κέρδισε δώρο κάρτες! 🎮", 4000);
+        };
+    }
+
+    const openShareBtn = document.getElementById('openShareModalBtn');
+    if (openShareBtn) {
+        openShareBtn.onclick = () => openModal('shareOverlay');
+    }
+
+    const doShareBtn = document.getElementById('doShareBtn');
+    if (doShareBtn) {
+        doShareBtn.onclick = async () => {
+            const userText = document.getElementById('customShareTextModal').value.trim();
+            const defaultText = 'Γεια! ☕ Μήπως ήρθε η ώρα να με κεράσεις έναν καφέ; Άνοιξε το eShop μας στο Telegram, διάλεξε ό,τι θες και κάνε μου την έκπληξη! 🎁👇';
+            const finalMessage = userText !== '' ? userText : defaultText;
+            const shareTitle = 'Καφέ Βόλτα — Κέρασε έναν φίλο!';
+            const shareUrl = myReferralLink();
+            
+            if (navigator.share) {
+                try {
+                    const response = await fetch('photo.png');
+                    const blob = await response.blob();
+                    const file = new File([blob], 'photo.png', { type: blob.type });
+
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            title: shareTitle,
+                            text: finalMessage + '\n\n' + shareUrl, 
+                            files: [file]
+                        });
+                    } else {
+                        await navigator.share({
+                            title: shareTitle,
+                            text: finalMessage,
+                            url: shareUrl
+                        });
+                    }
+                    closeModal('shareOverlay');
+                } catch (err) {
+                    console.log('Share error', err);
+                }
+            } else {
+                const copyText = finalMessage + "\n" + shareUrl;
+                navigator.clipboard.writeText(copyText).then(() => {
+                    showToast('Το μήνυμα αντιγράφηκε! Κάνε επικόλληση όπου θέλεις.');
+                    closeModal('shareOverlay');
+                }).catch(() => {
+                    showToast('Απέτυχε η αντιγραφή.');
+                });
+            }
+        };
+    }
+
+    document.getElementById('bkType').addEventListener('change', function () {
+        const isTalk = this.value.startsWith('Ομιλία');
+        document.getElementById('bkMenuWrap').style.display = isTalk ? 'none' : 'flex';
+        document.getElementById('bkSpaceWrap').style.display = isTalk ? 'flex' : 'none';
+    });
+
+    document.getElementById('bkSubmit').onclick = async function () {
+        const type = document.getElementById('bkType').value;
+        const date = document.getElementById('bkDate').value;
+        const time = document.getElementById('bkTime').value;
+        const kids = document.getElementById('bkKids').value;
+        const adults = document.getElementById('bkAdults').value;
+        const menu = document.getElementById('bkMenu').value;
+        const space = document.getElementById('bkSpace').value;
+        const name = document.getElementById('bkName').value.trim();
+        const phone = document.getElementById('bkPhone').value.trim();
+        const comment = document.getElementById('bkComment').value.trim();
+
+        if (!name || !phone) { alert('Συμπληρώστε ονοματεπώνυμο και τηλέφωνο'); return; }
+        if (!validPhone(phone)) { alert('📞 Το τηλέφωνο δεν φαίνεται σωστό. Βάλε 10 ψηφία, π.χ. 69xxxxxxxx'); return; }
+        if (!date || !time) { alert('📅 Συμπληρώστε ημερομηνία και ώρα εκδήλωσης'); return; }
+        if (new Date(date + 'T' + time) <= new Date()) { alert('📅 Η ημερομηνία/ώρα εκδήλωσης έχει περάσει. Διάλεξε μελλοντική.'); return; }
+
+        const isTalk = type.startsWith('Ομιλία');
+        const contact = tgUser ? (tgUser.username ? `\n💬 @${tgUser.username}` : `\n💬 <a href="tg://user?id=${tgUser.id}">Στείλε μήνυμα</a>`) : '';
+        const dateText = date ? new Date(date + 'T00:00').toLocaleDateString('el-GR') : 'Δεν ορίστηκε';
+
+        const reqText = `🎉 <b>ΝΕΟ ΑΙΤΗΜΑ ΕΚΔΗΛΩΣΗΣ</b>\n👤 ${name}${contact}\n📞 ${phone}\n\n🎯 <b>Είδος:</b> ${type}\n📅 <b>Ημερομηνία:</b> ${dateText}${time ? ` · ⏰ ${time}` : ''}\n👥 <b>Άτομα:</b> ${kids || 0} παιδιά, ${adults || 0} ενήλικες${isTalk ? `\n🏡 <b>Φιλοξενία:</b> ${space}` : `\n🍽 <b>Παιδικό μενού:</b> ${menu}`}\n📝 <b>Σχόλια:</b> ${comment || '-'}`;
+
+        if (!isInTelegram) {
+            alert("Για να στείλετε το αίτημά σας, παρακαλούμε ανοίξτε την εφαρμογή μας στο Telegram!");
+            window.open('https://t.me/coffeevolta_bot', '_blank');
+            return;
+        }
+
+        this.disabled = true; this.textContent = 'Αποστολή...';
+        const result = await sendOrder({ text: reqText });
+        this.disabled = false; this.textContent = '📨 Αποστολή αιτήματος';
+
+        if (result.success) {
+            document.getElementById('bkBody').innerHTML = `<div class="thanks" style="text-align:center;padding:24px 10px;"><h3>🎉 Το αίτημά σας εστάλη!</h3><p style="margin-top:8px;">Θα επικοινωνήσουμε μαζί σας το συντομότερο στο <strong>${phone}</strong> για να τα κανονίσουμε όλα.</p><p style="margin-top:8px;">Ευχαριστούμε! ☕</p></div>`;
+        } else {
+            alert(`❌ Κάτι πήγε στραβά (${result.error}).\nΔοκιμάστε ξανά ή καλέστε μας στο 2431052032.`);
+        }
+    };
+
+    document.getElementById('categoryNav').addEventListener('click', e => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        currentCat = chip.dataset.cat;
+        renderProducts();
+    });
+
+    function createProductCard(p, favs) {
+        const card = document.createElement('div');
+        card.className = 'product';
+        const isFav = favs.includes(p.id);
+        
+        let opts = '';
+        if (p.sugar) {
+            opts = `<div class="p-options"><select class="sugar"><option value="σκέτο">Σκέτο</option><option value="μέτριο" selected>Μέτριο</option><option value="γλυκό">Γλυκό</option></select></div>`;
+        } else if (p.isDrinkFlavors) {
+            const fl = p.flavList.map(f => `<option value="${f}">${f}</option>`).join('');
+            opts = `<div class="p-options"><select class="drink-flav">${fl}</select></div>`;
+        } else if (p.crepe) {
+            opts = `<div class="p-options">
+                <div class="flavor-row">
+                    <select class="crx-bisc"><option value="no">Χωρίς μπισκότο</option><option value="yes">+ Μπισκότο (0,50€)</option></select>
+                    <select class="crx-ice"><option value="no">Χωρίς παγωτό</option><option value="Σοκολάτα">+ Παγωτό Σοκολάτα (0,50€)</option><option value="Βανίλια">+ Παγωτό Βανίλια (0,50€)</option></select>
+                </div></div>`;
+        } else if (p.cat === 'icecream') {
+            const fl = FLAVORS.map(f => `<option>${f}</option>`).join('');
+            opts = `<div class="p-options"><div class="flavor-row"><select class="flv1">${fl}</select><select class="flv2">${fl}</select></div></div>`;
+        }
+        
+        const soldOut = SHOP_CONFIG.soldOut.includes(p.id);
+        if (soldOut) card.classList.add('soldout');
+        const PHOTOS = {
+            coffee: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=70',
+            crepe: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=70'
+        };
+        const photo = PHOTOS[p.cat] ? `<img class="p-img" src="${PHOTOS[p.cat]}" alt="${p.n}" loading="lazy" onerror="this.remove()">` : '';
+        card.innerHTML = `
+            ${photo}
+            <div class="p-header">
+                <div class="p-name">${p.n}</div>
+                <button class="fav-btn" data-id="${p.id}" title="Προσθήκη στα αγαπημένα">${isFav ? '❤️' : '🤍'}</button>
+            </div>
+            ${soldOut ? '<div class="soldout-tag">Εξαντλήθηκε σήμερα</div>' : opts}
+            <div class="p-foot"><div class="p-price">${euro(p.p)}</div><button class="add" ${soldOut ? 'disabled style="opacity:0.4"' : ''}>${soldOut ? '—' : '+'}</button></div>`;
+        return card;
+    }
+
+    const grid = document.getElementById('productsGrid');
+    function renderProducts() {
+        grid.innerHTML = '';
+        const favs = getFavs();
+        if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            const items = PRODUCTS.filter(p => p.n.toLowerCase().includes(q));
+            if (!items.length) {
+                grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px 10px; color:#6b5d4d;">Δεν βρέθηκε προϊόν. Δοκίμασε άλλη λέξη 🙂</div>';
+            } else items.forEach(p => grid.appendChild(createProductCard(p, favs)));
+            return;
+        }
+        
+        if (currentCat === 'favorites') {
+            const items = PRODUCTS.filter(p => favs.includes(p.id));
+            if (items.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 30px 10px; color: #6b5d4d; font-size: 0.95rem;">Δεν έχεις προσθέσει ακόμα αγαπημένα προϊόντα.<br><br>Πάτα την καρδούλα 🤍 δίπλα από τον καφέ σου για να τον βρίσκεις αμέσως την επόμενη φορά!</div>`;
+            } else {
+                items.forEach(p => grid.appendChild(createProductCard(p, favs)));
+            }
+        } else if (currentCat === 'all') {
+            const catsOrder = ['coffee', 'rofimata', 'crepe', 'icecream', 'soft', 'icetea', 'juice', 'alcohol'];
+            catsOrder.forEach(cat => {
+                const items = PRODUCTS.filter(p => p.cat === cat);
+                if (items.length > 0) {
+                    const header = document.createElement('div');
+                    header.style.gridColumn = '1 / -1';
+                    header.style.fontFamily = "'Literata', serif";
+                    header.style.fontWeight = "900";
+                    header.style.color = "var(--mocha)";
+                    header.style.fontSize = "1.05rem";
+                    header.style.padding = "14px 0 2px";
+                    header.style.borderBottom = "2px dotted var(--line)";
+                    header.textContent = CAT_NAMES[cat];
+                    grid.appendChild(header);
+                    
+                    items.forEach(p => grid.appendChild(createProductCard(p, favs)));
+                }
+            });
+        } else {
+            PRODUCTS.filter(p => p.cat === currentCat).forEach(p => grid.appendChild(createProductCard(p, favs)));
+        }
+    }
+
+    grid.addEventListener('click', e => {
+        const favBtn = e.target.closest('.fav-btn');
+        if (favBtn) {
+            toggleFav(favBtn.dataset.id);
+            renderProducts();
+            return;
+        }
+
+        const btn = e.target.closest('.add');
+        if (!btn) return;
+        const card = btn.closest('.product');
+        const prodName = card.querySelector('.p-name').textContent;
+        const prod = PRODUCTS.find(p => p.n === prodName);
+        if (!prod) return;
+        
+        if (prod.crepe) {
+            const bisc = card.querySelector('.crx-bisc').value === 'yes';
+            const ice = card.querySelector('.crx-ice').value;
+            const extra = (bisc ? 0.50 : 0) + (ice !== 'no' ? 0.50 : 0);
+            const parts = [];
+            if (bisc) parts.push('Μπισκότο');
+            if (ice !== 'no') parts.push(`Παγωτό ${ice}`);
+            const extrasDesc = parts.length ? '+ ' + parts.join(', ') : '';
+            const key = `${prod.id}::${bisc ? 'b' : ''}${ice}`;
+            const existing = cart.get(key);
+            if (existing) existing.qty++; else cart.set(key, { qty: 1, prod, extra, extrasDesc });
+        } else if (prod.isDrinkFlavors) {
+            const flav = card.querySelector('.drink-flav').value;
+            const key = `${prod.id}::${flav}`;
+            const existing = cart.get(key);
+            if (existing) existing.qty++; else cart.set(key, { qty: 1, prod, desc: `Γεύση: ${flav}` });
+        } else if (prod.cat === 'icecream') {
+            const f1 = card.querySelector('.flv1').value;
+            const f2 = card.querySelector('.flv2').value;
+            const key = `${prod.id}::${f1},${f2}`;
+            const existing = cart.get(key);
+            if (existing) existing.qty++; else cart.set(key, { qty: 1, prod, desc: `Γεύσεις: ${f1}, ${f2}` });
+        } else {
+            const sugar = card.querySelector('.sugar')?.value || null;
+            const key = `${prod.id}::${sugar || 'nosugar'}`;
+            const existing = cart.get(key);
+            if (existing) existing.qty++; else cart.set(key, { qty: 1, prod, sugar });
+        }
+        updateCart();
+        showToast(`«${prod.n}» προστέθηκε`);
+        btn.classList.add('added'); btn.textContent = '✓';
+        setTimeout(() => { btn.classList.remove('added'); btn.textContent = '+'; }, 800);
+    });
+
+    function itemPrice(v) { return v.prod.p + (v.extra || 0); }
+    function getSubtotal() {
+        let s = 0; cart.forEach(v => s += v.qty * itemPrice(v)); return s;
+    }
+    
+    function freeCrepes() {
+        let n = 0; 
+        cart.forEach(v => { 
+            if (v.prod.cat === 'crepe' && v.extra > 0) n += v.qty; 
+        });
+        return Math.floor(n / 3);
+    }
+    
+    function getExtraDiscount() {
+        return 0; // Προσφορά 2+1 γρανίτες & milkshake αφαιρέθηκε
+    }
+
+    function getEligibleSubtotal() {
+        let s = 0;
+        cart.forEach(v => {
+            if (v.prod.cat !== 'crepe' && v.prod.cat !== 'icecream') {
+                s += v.qty * itemPrice(v);
+            }
+        });
+        return s;
+    }
+
+    function getRewardDiscount() {
+        const eligibleTotal = Math.max(0, getEligibleSubtotal() - getExtraDiscount());
+        return Math.min(redeemedValueTotal(), eligibleTotal);
+    }
+
+    function renderRewards() {
+        const area = document.getElementById('rewardsArea');
+        const pts = getPoints();
+        const spent = redeemedCostTotal();
+        const left = pts - spent;
+
+        let rows = REWARDS.map(r => {
+            const qty = redeemed.get(r.id) || 0;
+            const canAdd = left >= r.cost;
+            const missing = r.cost - left;
+            return `
+                <div class="reward-row">
+                    <span>${r.name}<br><span class="r-cost">${r.cost} 💎</span></span>
+                    <span style="display:flex;align-items:center;gap:6px;">
+                        ${qty > 0 ? `<button class="redeem-btn" onclick="redeemReward('${r.id}', -1)">−</button><strong>${qty}</strong>` : ''}
+                        ${canAdd
+                            ? `<button class="redeem-btn" onclick="redeemReward('${r.id}', 1)">${qty > 0 ? '+' : 'Εξαργύρωση'}</button>`
+                            : (qty > 0 ? '' : `<button class="redeem-btn" disabled>Λείπουν ${missing % 1 === 0 ? missing : missing.toFixed(1)}</button>`)}
+                    </span>
+                </div>`;
+        }).join('');
+
+        const anyAffordable = REWARDS.some(r => left >= r.cost) || spent > 0;
+        area.innerHTML = `
+            <div class="rewards-box">
+                <h4>🎁 Δώρα με διαμάντια — έχεις ${pts % 1 === 0 ? pts : pts.toFixed(1)} 💎${spent ? ` (θα ξοδέψεις ${spent})` : ''}</h4>
+                ${rows}
+                <div style="font-size:0.7rem; color:#888; margin-top:4px;">*Ισχύει σε όλα τα προϊόντα εκτός από κρέπες και παγωτά</div>
+                ${anyAffordable ? '' : '<small>Κέρδισε 1 διαμάντι για κάθε 1€ παραγγελίας.</small>'}
+            </div>`;
+    }
+
+    window.redeemReward = (id, step) => {
+        const r = REWARDS.find(x => x.id === id);
+        if (!r) return;
+        const qty = redeemed.get(id) || 0;
+        if (step > 0) {
+            if (cart.size === 0) { showToast('Πρόσθεσε πρώτα προϊόντα στο καλάθι'); return; }
+            if (getPoints() - redeemedCostTotal() < r.cost) return;
+            if (redeemedValueTotal() + r.value > getEligibleSubtotal()) {
+                showToast('⚠️ Η έκπτωση είναι μεγαλύτερη από το καλάθι σου — θα έχανες διαμάντια! Πρόσθεσε προϊόντα (εκτός κρέπας/παγωτού) πρώτα.');
+                return;
+            }
+            redeemed.set(id, qty + 1);
+            showToast(`🎁 «${r.name}» προστέθηκε στα δώρα`);
+        } else {
+            if (qty <= 1) redeemed.delete(id); else redeemed.set(id, qty - 1);
+        }
+        updateCart();
+    };
+
+    function isOpen(d = new Date()) {
+        const hrs = openHoursFor(d);
+        if (!hrs) return false;
+        const h = d.getHours();
+        return h >= hrs[0] && h < hrs[1];
+    }
+    function openHoursText(d = new Date()) {
+        const hrs = openHoursFor(d);
+        if (!hrs) return 'σήμερα είμαστε κλειστά';
+        return String(hrs[0]).padStart(2,'0') + ':00 – ' + String(hrs[1]).padStart(2,'0') + ':00';
+    }
+    function refreshOpenState() {
+        const banner = document.getElementById('closedBanner');
+        banner.style.display = isOpen() ? 'none' : 'block';
+        const inner = banner.querySelector('.closed-banner-inner');
+        if (inner) inner.textContent = '🌙 Είμαστε κλειστά αυτή τη στιγμή. Ωράριο παραγγελιών: ' + openHoursText() + '. Μπορείς να δεις τον κατάλογο — οι παραγγελίες ενεργοποιούνται όταν ανοίξουμε!';
+    }
+
+    function updateCart() {
+        let count = 0;
+        let crepeItems = [];
+        
+        cart.forEach((v, key) => { 
+            count += v.qty; 
+            if(v.prod.cat === 'crepe' && v.extra > 0) { for(let i=0; i<v.qty; i++) crepeItems.push(itemPrice(v)); }
+        });
+        
+        const subtotal = getSubtotal();
+        const extraDiscount = getExtraDiscount(); 
+        const rewardDiscount = getRewardDiscount();
+        const tipAmount = parseFloat(document.getElementById('tipAmount').value) || 0;
+        let transactionFee = 0;
+        const total = subtotal - extraDiscount - rewardDiscount + transactionFee + tipAmount;
+
+        let pointsDeduction = 0;
+        let cSets = Math.floor(crepeItems.length / 3);
+        for(let i=0; i < cSets * 3; i++) pointsDeduction += crepeItems[i];
+        
+        const eligibleForPoints = Math.max(0, subtotal - pointsDeduction - rewardDiscount);
+        const earned = Math.round(eligibleForPoints * pointsMultiplier() * 10) / 10;
+
+        document.getElementById('cartCount').textContent = count;
+        
+        if (window.isSuccessScreen) return;
+
+        const cartBody = document.getElementById('cartBody');
+        const drawerFoot = document.getElementById('drawerFoot');
+        
+        if (!count) { 
+            cartBody.innerHTML = '<div class="empty">Το καλάθι είναι άδειο.</div>'; 
+            drawerFoot.style.display = 'none';
+            return; 
+        }
+        
+        drawerFoot.style.display = 'block';
+        document.getElementById('cartTotal').textContent = euro(total);
+        
+        const checkoutBtn = document.getElementById('checkout');
+        const isTreatChecked = document.getElementById('isTreat').checked;
+        const currentStdPayMethod = document.querySelector('input[name="stdPayMethod"]:checked')?.value;
+        const needsPaymentStep = isTreatChecked || (currentStdPayMethod === 'iris' && !isTreatChecked);
+
+        if (!isInTelegram) {
+            checkoutBtn.disabled = false;
+            checkoutBtn.textContent = 'Παράγγειλε μέσω Telegram 🚀';
+            checkoutBtn.classList.add('telegram-cta');
+            checkoutBtn.style.background = '#2AABEE';
+            checkoutBtn.style.color = '#fff';
+        } else {
+            checkoutBtn.classList.remove('telegram-cta');
+            checkoutBtn.style.background = 'var(--mocha)';
+            checkoutBtn.style.color = '#fff';
+            checkoutBtn.disabled = count === 0 || (!isOpen() && !isTreatChecked);
+            checkoutBtn.textContent = (isOpen() || isTreatChecked) 
+                ? (needsPaymentStep ? 'Συνέχεια για πληρωμή' : 'Ολοκλήρωση παραγγελίας') 
+                : 'Κλειστά τώρα (' + openHoursText() + ')';
+        }
+
+        const dLine = document.getElementById('discountLine');
+        if (rewardDiscount > 0) {
+            dLine.style.display = 'flex';
+            document.getElementById('discountValue').textContent = '−' + euro(rewardDiscount);
+        } else dLine.style.display = 'none';
+
+        const exLine = document.getElementById('extraDiscountLine');
+        if (extraDiscount > 0) {
+            exLine.style.display = 'flex';
+            document.getElementById('extraDiscountValue').textContent = '−' + euro(extraDiscount);
+        } else exLine.style.display = 'none';
+
+        const fLine = document.getElementById('feeLine');
+        if (transactionFee > 0) {
+            fLine.style.display = 'flex';
+            document.getElementById('feeValue').textContent = '+ ' + euro(transactionFee);
+        } else {
+            fLine.style.display = 'none';
+        }
+
+        const tLine = document.getElementById('tipLine');
+        if (tipAmount > 0) {
+            tLine.style.display = 'flex';
+            document.getElementById('tipValue').textContent = '+ ' + euro(tipAmount);
+        } else {
+            tLine.style.display = 'none';
+        }
+
+        document.getElementById('earnedPoints').textContent = earned % 1 === 0 ? earned : earned.toFixed(1);
+        const dbl = document.getElementById('doublePointsNote');
+        if (dbl) dbl.style.display = pointsMultiplier() === 2 ? 'inline' : 'none';
+        const hasAlcohol = [...cart.values()].some(v => v.prod.cat === 'alcohol');
+        const alcBox = document.getElementById('alcoholConfirm');
+        if (alcBox) alcBox.style.display = hasAlcohol ? 'block' : 'none';
+        document.getElementById('rewardNote').style.display = (count > 0 && earned > 0) ? 'block' : 'none';
+
+        renderRewards();
+
+        let html = '';
+        let hintsHtml = '';
+        const cCount = crepeItems.length % 3;
+        if (cCount > 0 && cCount < 3) {
+            const rem = 3 - cCount;
+            hintsHtml += `<div class="cart-hint">💡 Πρόσθεσε ${rem} ακόμα κρέπ${rem===1?'α':'ες'} (με έξτρα) για 1 ΔΩΡΟ!</div>`;
+        }
+        
+        if (redeemedValueTotal() > rewardDiscount && redeemedValueTotal() > 0) {
+            hintsHtml += `<div class="cart-hint">⚠️ Η έκπτωση από διαμάντια είναι μεγαλύτερη από τα προϊόντα που τη δέχονται — μέρος της θα χαθεί. Μείωσε την εξαργύρωση ή πρόσθεσε προϊόντα.</div>`;
+        }
+        if (hintsHtml) {
+            html += `<div style="margin-bottom:12px;">${hintsHtml}</div>`;
+        }
+
+        cart.forEach((v, key) => {
+            let details = v.sugar ? `Ζάχαρη: ${v.sugar}` : (v.desc || v.extrasDesc || '');
+            html += `
+                <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #ddd;">
+                    <div style="flex:1"><strong>${v.prod.n}</strong>${details ? `<br><small>${details}</small>` : ''}</div>
+                    <div style="display:flex;align-items:center;gap:4px;">
+                        <button onclick="changeQty('${key}', -1)" style="padding:4px 8px;border:1px solid #ccc;border-radius:4px;background:#fff;">−</button>
+                        <span>${v.qty}</span>
+                        <button onclick="changeQty('${key}', 1)" style="padding:4px 8px;border:1px solid #ccc;border-radius:4px;background:#fff;">+</button>
+                    </div>
+                    <div style="min-width:45px;text-align:right;">${euro(v.qty * itemPrice(v))}</div>
+                </div>`;
+        });
+        const fc = freeCrepes();
+        if (fc > 0) {
+            html += `
+                <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #ddd;color:#2e7d32;">
+                    <div style="flex:1"><strong>🥞 ΔΩΡΟ 3+1: ${fc}x Κρέπα Σοκολάτα + Μπισκότο</strong></div>
+                    <div style="min-width:45px;text-align:right;font-weight:700;">0,00 €</div>
+                </div>`;
+        }
+        cartBody.innerHTML = html;
+    }
+    
+    window.changeQty = (key, step) => {
+        const entry = cart.get(key);
+        if (!entry) return;
+        entry.qty += step;
+        if (entry.qty <= 0) cart.delete(key);
+        updateCart();
+    };
+
+    const WORKER_URL = "https://coffee.kafevolta.workers.dev";
+
+    async function sendOrder(payload) {
+        try {
+            const response = await fetch(`${WORKER_URL}/order`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || !data.success) {
+                return { success: false, error: data.error || 'Σφάλμα server' };
+            }
+            return { success: true, orderId: data.orderId, receiptSent: data.receiptSent, points: data.points };
+        } catch (error) {
+            return { success: false, error: "Network Error (Δίκτυο)" };
+        }
+    }
+
+    window.confirmTreatPayment = async function(cName, cPhone) {
+        const btn = document.getElementById('confirmPayBtn');
+        if (!window.currentOrderId) {
+            alert("Σφάλμα συστήματος: Δεν βρέθηκε ID παραγγελίας.");
+            return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = '⏳ Αναμονή επιβεβαίωσης από το κατάστημα...';
+        btn.style.background = '#f57c00';
+        showToast('Παρακαλώ περιμένετε να ελέγξουμε την πληρωμή.');
+
+        let checkAttempts = 0;
+        const checkInterval = setInterval(async () => {
+            checkAttempts++;
+            if (checkAttempts > 120) {  // ~10 λεπτά
+                clearInterval(checkInterval);
+                btn.disabled = false;
+                btn.textContent = '⏳ Δεν ήρθε ακόμα επιβεβαίωση — πάτα ξανά ή κάλεσέ μας';
+                btn.style.background = '#f57c00';
+                return;
+            }
+            try {
+                const response = await fetch(`${WORKER_URL}/status?id=${window.currentOrderId}`);
+                const data = await response.json();
+                
+                if (data.status === 'approved') {
+                    clearInterval(checkInterval);
+                    if (typeof window._pendingPoints === 'number') { setPoints(window._pendingPoints); window._pendingPoints = null; }
+                    btn.disabled = false;
+                    btn.textContent = '✔️ Η παραγγελία επιβεβαιώθηκε!';
+                    btn.style.background = '#1b5e20';
+                    if (window.azSpeak) window.azSpeak("Σε ευχαριστώ πολύ! Η παραγγελία σου επιβεβαιώθηκε! ☕💖", 4500);
+                    
+                    btn.onclick = () => {
+                        showToast('Ευχαριστούμε! Η παραγγελία ξεκινάει.');
+                        closeModal('drawer', true);
+                    };
+                } else if (data.status === 'rejected') {
+                    clearInterval(checkInterval);
+                    window._pendingPoints = null;
+                    btn.textContent = '❌ Η πληρωμή δεν επιβεβαιώθηκε';
+                    btn.style.background = '#c62828';
+                    showToast('Η παραγγελία ακυρώθηκε από το κατάστημα.');
+                }
+            } catch (error) {
+                console.error("Σφάλμα επικοινωνίας");
+            }
+        }, 5000);
+    };
+
+    document.addEventListener('touchstart', e => {
+        if (!e.target.closest('input, textarea, select, button, a')) {
+            const a = document.activeElement;
+            if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) a.blur();
+        }
+    }, { passive: true });
+
+    document.getElementById('checkout').onclick = async function(e) {
+        if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) {
+            document.activeElement.blur();
+        }
+
+        if (!isInTelegram) {
+            alert("🔐 Οι παραγγελίες ολοκληρώνονται με ασφάλεια μέσα από το Telegram για να προστατεύονται τα προσωπικά σου δεδομένα και να συλλέγεις αυτόματα τα διαμάντια σου!\n\nΘα ανοίξει το bot μας σε νέο παράθυρο. Πάτα /start για να ξεκινήσεις!");
+            window.open('https://t.me/coffeevolta_bot', '_blank');
+            return; 
+        }
+
+        const isTreat = document.getElementById('isTreat').checked;
+        if (!isOpen() && !isTreat) { alert('🌙 Είμαστε κλειστά αυτή τη στιγμή.\nΩράριο παραγγελιών: 06:00 – 22:00'); return; }
+        
+        const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value || 'iris';
+        const stdPayMethod = document.querySelector('input[name="stdPayMethod"]:checked')?.value || 'store';
+        const requiresPaymentStep = isTreat || (!isTreat && stdPayMethod === 'iris');
+        const name = document.getElementById('nameField').value.trim();
+        const phone = document.getElementById('phoneField').value.trim();
+        
+        if (!name || !phone) { alert('Συμπληρώστε το ονοματεπώνυμο και το τηλέφωνό σας!'); return; }
+        if (!validPhone(phone)) { alert('📞 Το τηλέφωνό σου δεν φαίνεται σωστό. Βάλε 10 ψηφία, π.χ. 69xxxxxxxx'); return; }
+        if ([...cart.values()].some(v => v.prod.cat === 'alcohol') && !document.getElementById('alcoholAgeCheck').checked) {
+            alert('🔞 Για ποτά/μπύρες πρέπει να επιβεβαιώσεις ότι είσαι άνω των 18 ετών.'); return;
+        }
+        
+        let treatText = '';
+        let treatReceiptText = '';
+        
+        if (isTreat) {
+            const tName = document.getElementById('treatName').value.trim();
+            const tPhone = document.getElementById('treatPhone').value.trim();
+            const tDate = document.getElementById('treatDate').value;
+            const tTime = document.getElementById('treatTime').value;
+            const tMsg = document.getElementById('treatMessage').value.trim();
+            
+            if (!tName || !tPhone) { alert('Συμπληρώστε το όνομα και το τηλέφωνο του παραλήπτη για το κέρασμα!'); return; }
+            if (!validPhone(tPhone)) { alert('📞 Το τηλέφωνο του παραλήπτη δεν φαίνεται σωστό (10 ψηφία).'); return; }
+            if (!tDate || !tTime) { alert('Συμπληρώστε την ημερομηνία και ώρα παράδοσης για το κέρασμα!'); return; }
+            const treatWhen = new Date(tDate + 'T' + tTime);
+            if (treatWhen <= new Date()) { alert('📅 Η ημερομηνία/ώρα κεράσματος έχει περάσει. Διάλεξε μελλοντική.'); return; }
+            if (!isOpen(treatWhen)) { alert('🌙 Εκείνη την ώρα είμαστε κλειστά (' + openHoursText(treatWhen) + '). Διάλεξε άλλη ώρα.'); return; }
+            const tDelivery = document.querySelector('input[name="treatDelivery"]:checked')?.value || 'pickup';
+            const tAddress = document.getElementById('treatAddress').value.trim();
+            if (tDelivery === 'delivery' && !tAddress) { alert('🛵 Συμπλήρωσε τη διεύθυνση παράδοσης για το κέρασμα!'); return; }
+            const tDeliveryText = tDelivery === 'delivery' ? ('🛵 Παράδοση: ' + tAddress) : '🏪 Παραλαβή από το κατάστημα';
+            window._treatDelivery = { type: tDelivery, address: tAddress };
+            
+            const formattedDate = tDate ? new Date(tDate + 'T00:00').toLocaleDateString('el-GR') : '-';
+            
+            treatText = `\n\n🎁 <b>ΠΑΡΑΛΗΠΤΗΣ (Κερνιέται):</b>\nΌνομα: ${tName}\nΤηλέφωνο: ${tPhone}\n${tDeliveryText}\n📅 Ημερομηνία: ${formattedDate}\n⏰ Ώρα: ${tTime}\nΕυχή: ${tMsg || '-'}\n💳 <b>Τρόπος Πληρωμής:</b> ${payMethod.toUpperCase()}`;
+            treatReceiptText = `\n🎁 <b>Κέρασμα σε:</b> ${tName} (${tPhone})\n${tDeliveryText}\n📅 ${formattedDate} ${tTime}\n💬 <b>Μήνυμα:</b> ${tMsg || '-'}`;
+        }
+
+        const btn = document.getElementById('checkout');
+        btn.disabled = true;
+        btn.textContent = '⏳ Παρακαλώ περιμένετε...';
+
+        saveData();
+
+        const subtotal = getSubtotal();
+        const extraDiscount = getExtraDiscount();
+        const rewardDiscount = getRewardDiscount();
+        const tipAmount = parseFloat(document.getElementById('tipAmount').value) || 0;
+        
+        let transactionFee = 0; 
+        
+        const totalAmount = subtotal - extraDiscount - rewardDiscount + transactionFee + tipAmount;
+        
+        let crepeItems = [];
+        cart.forEach((v, key) => { 
+            if(v.prod.cat === 'crepe' && v.extra > 0) { for(let i=0; i<v.qty; i++) crepeItems.push(itemPrice(v)); }
+        });
+        
+        let pointsDeduction = 0;
+        let cSets = Math.floor(crepeItems.length / 3);
+        for(let i=0; i < cSets * 3; i++) pointsDeduction += crepeItems[i];
+        
+        const eligibleForPoints = Math.max(0, subtotal - pointsDeduction - rewardDiscount);
+        const earned = Math.round(eligibleForPoints * pointsMultiplier() * 10) / 10;
+        const birthdayBonus = isBirthdayToday() ? SHOP_CONFIG.birthdayBonus : 0;
+        const totalEarned = earned + birthdayBonus;
+        
+        const redeemedCost = redeemedCostTotal();
+        const gifts = redeemedList();
+
+        const comment = document.getElementById('commentField').value.trim();
+        const time = isTreat ? '-' : document.getElementById('timeField').value;
+        const customerName = name || (tgUser?.first_name || 'Πελάτης');
+
+        let contactLink = tgUser ? (tgUser.username ? `\n💬 @${tgUser.username}` : `\n💬 <a href="tg://user?id=${tgUser.id}">Στείλε μήνυμα</a>`) : '';
+        let itemsText = '';
+        cart.forEach(v => {
+            let details = v.sugar ? `(Ζάχαρη: ${v.sugar})` : (v.desc || v.extrasDesc ? `(${v.desc || v.extrasDesc})` : '');
+            itemsText += `- ${v.qty}x ${v.prod.n} ${details}\n`;
+        });
+        
+        const fcCheckout = freeCrepes();
+        if (fcCheckout > 0) itemsText += `- ${fcCheckout}x Κρέπα Σοκολάτα + Μπισκότο 🥞 (ΔΩΡΟ 3+1)\n`;
+        
+        if (extraDiscount > 0) itemsText += `🎁 Έκπτωση 2+1: -${euro(extraDiscount)}\n`;
+        if (tipAmount > 0) itemsText += `💖 Φιλοδώρημα: ${euro(tipAmount)}\n`;
+
+        let rewardText = gifts.length
+            ? `\n🎁 <b>Δώρα:</b> ${gifts.map(g => `${g.qty}x ${g.name}`).join(', ')} (−${euro(rewardDiscount)}, −${redeemedCost} 💎)`
+            : '';
+
+        const newTotalPoints = getPoints() - redeemedCost + totalEarned;
+        const formattedNewTotal = newTotalPoints % 1 === 0 ? newTotalPoints : newTotalPoints.toFixed(1);
+        const formattedEarned = totalEarned % 1 === 0 ? totalEarned : totalEarned.toFixed(1);
+
+        const methodText = payMethod === 'revolut' ? 'REVOLUT' : 'IRIS';
+        
+        let titleSuffix = '';
+        if (isTreat) {
+            titleSuffix = ` — ΚΕΡΑΣΜΑ (ΑΝΑΜΟΝΗ ΠΛΗΡΩΜΗΣ ${methodText})`;
+        } else if (stdPayMethod === 'iris') {
+            titleSuffix = ` — ΑΝΑΜΟΝΗ ΠΛΗΡΩΜΗΣ IRIS`;
+        }
+
+        const fullOrderMessage = `🚨 <b>ΝΕΑ ΠΑΡΑΓΓΕΛΙΑ${titleSuffix}</b>\n👤 <b>ΑΠΟΣΤΟΛΕΑΣ:</b> ${customerName}${contactLink}\n📞 ${phone}\n📝 ${comment || '-'}\n⏰ ${time}${treatText}\n${rewardText}\n💰 Σύνολο: <b>${euro(totalAmount)}</b>\n\n📦 <b>Αναλυτικά:</b>\n${itemsText}\n\n💎 <b>Διαμάντια:</b>\n🔹 Κέρδισε: +${formattedEarned}${redeemedCost ? `\n🔻 Εξαργύρωσε: −${redeemedCost}` : ''}\n💰 Σύνολο διαμαντιών: <b>${formattedNewTotal}</b>`;
+
+        const hasGreek = [...cart.values()].some(v => v.prod.id === 'ellinikos' || v.prod.id === 'ellinikos2');
+        const receipt = `✅ <b>Καφέ Βόλτα — Επιβεβαίωση παραγγελίας</b>\n⏰ Παραλαβή: ${time}\n\n📦 <b>Η παραγγελία σου:</b>\n${itemsText}${treatReceiptText}${gifts.length ? `\n🎁 Δώρα: ${gifts.map(g => `${g.qty}x ${g.name}`).join(', ')}\n` : ''}💰 Σύνολο: <b>${euro(totalAmount)}</b>\n\n💎 Κέρδισες <b>+${formattedEarned}</b> διαμάντια${redeemedCost ? ` (εξαργύρωσες ${redeemedCost})` : ''}\n💰 Σύνολο διαμαντιών σου: <b>{POINTS}</b>${hasGreek ? '\n\n🔮 Ήπιες τον ελληνικό σου; Δες τι λέει το φλιτζάνι → @omenread_bot' : ''}\n\n📣 Προσφορές & νέα μας → t.me/kafevolta\nΣε ευχαριστούμε! ☕`;
+
+        const groupResult = await sendOrder({
+            text: fullOrderMessage,
+            customerId: tgUser?.id || null,
+            receipt: receipt,
+            earned: totalEarned,
+            redeemedCost: redeemedCost,
+            customerName: customerName,
+            phone: phone,
+            username: tgUser?.username || '',
+            // Δομημένα στοιχεία ώστε ο server να ξαναϋπολογίζει σύνολο & διαμάντια μόνος του:
+            items: [...cart.values()].map(v => ({ id: v.prod.id, qty: v.qty, extra: v.extra || 0, sugar: v.sugar || null, desc: v.desc || v.extrasDesc || null })),
+            freeCrepes: fcCheckout,
+            subtotal: subtotal, rewardDiscount: rewardDiscount, tip: tipAmount, total: totalAmount,
+            pointsMultiplier: pointsMultiplier(), birthdayBonus: birthdayBonus,
+            referrerId: localStorage.getItem(LS_REFERRER) || null,
+            isTreat: isTreat, treatDelivery: window._treatDelivery || null,
+            payMethod: isTreat ? payMethod : stdPayMethod,
+            initData: window.Telegram?.WebApp?.initData || null
+        });
+
+        if (groupResult.success) {
+            window.isSuccessScreen = true;
+            window.currentOrderId = groupResult.orderId;
+            
+            const finalPts = (typeof groupResult.points === 'number') ? groupResult.points : newTotalPoints;
+            try {
+                localStorage.setItem(LS_LAST_ORDER, JSON.stringify([...cart.entries()].map(([key, v]) => ({
+                    key, qty: v.qty, prodId: v.prod.id, extra: v.extra || 0,
+                    extrasDesc: v.extrasDesc || '', desc: v.desc || '', sugar: v.sugar || null
+                }))));
+                const rb = document.getElementById('repeatOrderBtn');
+                if (rb) rb.style.display = 'block';
+            } catch (e) {}
+            if (requiresPaymentStep) {
+                // Τα διαμάντια μπαίνουν ΜΟΝΟ όταν το κατάστημα επιβεβαιώσει την πληρωμή.
+                window._pendingPoints = finalPts;
+            } else {
+                setPoints(finalPts);
+            }
+            cart.clear();
+            redeemed.clear();
+            updateCart();
+            
+            document.getElementById('drawerFoot').style.display = 'none';
+            document.getElementById('standardPayFields').style.display = 'block';
+
+            const escName = customerName.replace(/'/g, "\\'");
+            const escPhone = phone.replace(/'/g, "\\'");
+
+            if (requiresPaymentStep) {
+                let paymentInfoHtml = '';
+                if (!isTreat || payMethod === 'iris') {
+                    paymentInfoHtml = `
+                        <strong style="color:var(--mocha);">Πληρωμή μέσω IRIS</strong><br>
+                        <div style="background:#f0f4f8; border:1px solid #90caf9; border-radius:8px; padding:16px; text-align:center; margin-top:6px; margin-bottom:12px;">
+                            <p style="font-size:1rem; font-weight:700; margin-bottom:10px;">Πληρωμή με IRIS</p>
+                            <button onclick="handleIrisPayment()" style="background:var(--mocha); color:#fff; border:none; border-radius:999px; padding:12px 24px; font-size:1rem; font-weight:700; cursor:pointer;">Πλήρωσε με IRIS</button>
+                        </div>
+                    `;
+                } else {
+                    paymentInfoHtml = `
+                        <div style="background: linear-gradient(145deg, #f0f4f8, #e2e8f0); border: 2px solid #b0bec5; border-radius: 12px; padding: 16px; text-align: center; box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), 0 4px 8px rgba(0,0,0,0.05);">
+                            <h4 style="color: #1a1a24; margin-bottom: 6px; font-family: 'Commissioner', sans-serif; font-size: 1.05rem; font-weight: 900;">Πληρωμή μέσω Revolut</h4>
+                            <p style="font-size: 0.85rem; color: #455a64; margin-bottom: 12px; line-height: 1.4;">
+                                Πατήστε το κουμπί, ανοίξτε την εφαρμογή και συμπληρώστε το ποσό:<br>
+                                <strong style="font-size: 1.3rem; color: #d32f2f; display: block; margin-top: 4px;">${euro(totalAmount)}</strong>
+                            </p>
+                            <a href="https://revolut.me/eleniz84" target="_blank" class="revolut-3d-btn">
+                                <span class="rev-logo">R</span> Άνοιγμα Revolut
+                            </a>
+                        </div>
+                    `;
+                }
+
+                document.getElementById('cartBody').innerHTML = `
+                    <div class="thanks" style="text-align:center; padding:10px 0;">
+                        <h3 style="color:#d32f2f; margin-bottom:10px;">${isTreat ? '🎁 Το αίτημα κεράσματος εστάλη!' : '💳 Βήμα Πληρωμής'}</h3>
+                        <p style="font-size:0.95rem; margin-bottom:12px;">Για να προχωρήσει η παραγγελία, κάνε την πληρωμή (<b>${euro(totalAmount)}</b>):</p>
+                        <div style="background:#f9f9f9; border:1px solid #ddd; border-radius:8px; padding:12px; text-align:left; font-size:0.9rem; margin-bottom:16px;">
+                            ${paymentInfoHtml}
+                        </div>
+                        <p style="font-size:0.85rem; color:#6b5d4d; margin-bottom:12px;">Αφού κάνεις την πληρωμή και στείλεις το αποδεικτικό, πάτησε το κουμπί για να ολοκληρωθεί η παραγγελία!</p>
+                        <button onclick="confirmTreatPayment('${escName}', '${escPhone}')" id="confirmPayBtn" style="width:100%; background:#2e7d32; color:#fff; border:none; padding:14px; border-radius:999px; font-weight:900; font-size:1rem; cursor:pointer; margin-bottom:10px; box-shadow:0 4px 10px rgba(46,125,32,0.3);">✅ Ολοκλήρωση παραγγελίας</button>
+                        <a href="https://t.me/kafevolta?direct" target="_blank" style="display:block; background:#2AABEE; color:#fff; text-decoration:none; padding:12px; border-radius:999px; font-weight:700; font-size:0.9rem;">💬 Στείλε το αποδεικτικό εδώ</a>
+                    </div>`;
+            } else {
+                const receiptNote = groupResult.receiptSent
+                    ? '<br>📩 Σου στείλαμε επιβεβαίωση παραγγελίας στο Telegram!'
+                    : `<br><small>ℹ️ Η επιβεβαίωση δεν στάλθηκε. Πάτησε Start στο @coffeevolta_bot για να λαμβάνεις επιβεβαιώσεις.</small>`;
+                document.getElementById('cartBody').innerHTML = `
+                    <div class="thanks" style="text-align:center; padding: 20px 10px;">
+                        <h3 style="color:var(--mocha); font-size:1.4rem; margin-bottom:10px;">Ευχαριστούμε!</h3>
+                        <p style="font-size:1rem;">Παραλαβή: <strong>${time}</strong></p>
+                        <div style="margin-top:16px; background:var(--soft); padding:12px; border-radius:8px; border:1px solid var(--line);">
+                            ${gifts.length ? `<p style="margin-bottom:6px;">🎁 ${gifts.map(g => `${g.qty}x ${g.name}`).join(', ')}</p>` : ''}
+                            <p>Κέρδισες <strong>${formattedEarned} 💎</strong></p>
+                            <p style="font-size:0.85rem; color:#6b5d4d; margin-top:4px;">Σύνολο: ${finalPts % 1 === 0 ? finalPts : finalPts.toFixed(1)} 💎</p>
+                        </div>
+                        <p style="margin-top:16px; font-size:0.9rem; color:#4d4336;">${receiptNote}</p>
+                    </div>`;
+                if (window.azSpeak) window.azSpeak("Σε ευχαριστώ πολύ για την παραγγελία σου! ☕💖", 4500);
+            }
+            
+            document.querySelector('.drawer-body').scrollTop = 0;
+            
+            document.getElementById('commentField').value = '';
+            document.getElementById('isTreat').checked = false;
+            document.getElementById('treatFields').style.display = 'none';
+            document.getElementById('customerFieldsTitle').style.display = 'none';
+            document.getElementById('timeField').style.display = 'block';
+            document.getElementById('tipAmount').value = '0';
+            btn.textContent = 'Ολοκλήρωση παραγγελίας';
+        } else {
+            alert(`❌ Απέτυχε να σταλεί στην ΟΜΑΔΑ!\nΛόγος: ${groupResult.error}`);
+            btn.disabled = false;
+            btn.textContent = 'Ολοκλήρωση παραγγελίας';
+        }
+    };
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 1500);
+    }
+
+    // === DRAG & DROP ΓΙΑ ΤΟ AZIRAM AVATAR ===
+    (function() {
+        const avatar = document.getElementById('girl-wrapper');
+        if (!avatar) return;
+
+        let isDragging = false;
+        let hasMoved = false;
+        let startX, startY, initialLeft, initialTop;
+
+        function onDragStart(e) {
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            if (clientX == null) return;
+
+            isDragging = false;
+            hasMoved = false;
+            startX = clientX;
+            startY = clientY;
+
+            const rect = avatar.getBoundingClientRect();
+            initialLeft = rect.left;
+            initialTop = rect.top;
+
+            avatar.style.transition = 'none';
+
+            document.addEventListener('mousemove', onDragMove);
+            document.addEventListener('mouseup', onDragEnd);
+            document.addEventListener('touchmove', onDragMove, { passive: false });
+            document.addEventListener('touchend', onDragEnd);
+        }
+
+        function onDragMove(e) {
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            if (clientX == null) return;
+
+            const dx = clientX - startX;
+            const dy = clientY - startY;
+            const dragDistance = Math.sqrt(dx*dx + dy*dy);
+
+            if (dragDistance > 5) {
+                isDragging = true;
+                hasMoved = true;
+                e.preventDefault();
+
+                let newLeft = initialLeft + dx;
+                let newTop = initialTop + dy;
+
+                const margin = 10;
+                const maxX = window.innerWidth - avatar.offsetWidth - margin;
+                const maxY = window.innerHeight - avatar.offsetHeight - margin;
+                
+                newLeft = Math.max(margin, Math.min(maxX, newLeft));
+                newTop = Math.max(margin, Math.min(maxY, newTop));
+
+                avatar.style.left = newLeft + 'px';
+                avatar.style.top = newTop + 'px';
+            }
+        }
+
+        function onDragEnd(e) {
+            document.removeEventListener('mousemove', onDragMove);
+            document.removeEventListener('mouseup', onDragEnd);
+            document.removeEventListener('touchmove', onDragMove);
+            document.removeEventListener('touchend', onDragEnd);
+
+            avatar.style.transition = ''; 
+
+            if (!isDragging) {
+                window.open('https://t.me/coffeevolta_bot', '_blank');
+            }
+        }
+
+        avatar.addEventListener('mousedown', onDragStart);
+        avatar.addEventListener('touchstart', onDragStart, { passive: true });
+
+        avatar.addEventListener('click', function(e) {
+            if (hasMoved) {
+                e.preventDefault();
+                e.stopPropagation();
+                hasMoved = false;
+            }
+        });
+    })();
+
+    document.querySelectorAll('.form-group input, .form-group textarea').forEach(el => {
+        el.addEventListener('focus', () => {
+            setTimeout(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250);
+        });
+    });
+
+    // Αναζήτηση προϊόντων
+    document.getElementById('productSearch').addEventListener('input', function() {
+        searchQuery = this.value.trim();
+        renderProducts();
+    });
+    // Η συνήθης παραγγελία μου
+    (function initRepeat() {
+        const rb = document.getElementById('repeatOrderBtn');
+        if (!rb) return;
+        if (localStorage.getItem(LS_LAST_ORDER)) rb.style.display = 'block';
+        rb.onclick = () => {
+            try {
+                const items = JSON.parse(localStorage.getItem(LS_LAST_ORDER) || '[]');
+                if (!items.length) { showToast('Δεν υπάρχει προηγούμενη παραγγελία'); return; }
+                items.forEach(it => {
+                    const prod = PRODUCTS.find(p => p.id === it.prodId);
+                    if (!prod || SHOP_CONFIG.soldOut.includes(prod.id)) return;
+                    const existing = cart.get(it.key);
+                    if (existing) existing.qty += it.qty;
+                    else cart.set(it.key, { qty: it.qty, prod, extra: it.extra || 0, extrasDesc: it.extrasDesc || '', desc: it.desc || '', sugar: it.sugar || null });
+                });
+                updateCart();
+                showToast('🔁 Η συνήθης παραγγελία μπήκε στο καλάθι!');
+                openModal('drawer', true);
+            } catch (e) { showToast('Δεν μπόρεσα να φορτώσω την προηγούμενη παραγγελία'); }
+        };
+    })();
+    // Link σύστασης φίλου
+    (function initReferral() {
+        const el = document.getElementById('referralLinkText');
+        if (el) el.textContent = myReferralLink();
+        const btn = document.getElementById('copyReferralBtn');
+        if (btn) btn.onclick = () => {
+            navigator.clipboard.writeText(myReferralLink())
+                .then(() => showToast('📋 Το link σου αντιγράφηκε! Στείλτο σε φίλο.'))
+                .catch(() => showToast('Αντίγραψε το link από πάνω με το χέρι'));
+        };
+    })();
+    // Γενέθλια
+    (function initBirthday() {
+        const inp = document.getElementById('birthdayInput');
+        const msg = document.getElementById('birthdayMsg');
+        if (!inp) return;
+        inp.value = localStorage.getItem(LS_BIRTHDAY) || '';
+        if (isBirthdayToday() && msg) msg.textContent = '🎉 Χρόνια πολλά! Σήμερα παίρνεις +10💎 με την παραγγελία σου!';
+        document.getElementById('saveBirthdayBtn').onclick = () => {
+            if (!inp.value) { showToast('Βάλε ημερομηνία γενεθλίων'); return; }
+            localStorage.setItem(LS_BIRTHDAY, inp.value);
+            if (msg) msg.textContent = isBirthdayToday()
+                ? '🎉 Χρόνια πολλά! Σήμερα παίρνεις +10💎 με την παραγγελία σου!'
+                : '✅ Αποθηκεύτηκε! Τη μέρα των γενεθλίων σου θα πάρεις +10💎.';
+            showToast('🎂 Τα γενέθλιά σου αποθηκεύτηκαν');
+        };
+    })();
+    // Κέρασμα: διεύθυνση μόνο όταν είναι παράδοση
+    document.querySelectorAll('input[name="treatDelivery"]').forEach(r => {
+        r.addEventListener('change', () => {
+            document.getElementById('treatAddress').style.display =
+                document.querySelector('input[name="treatDelivery"]:checked')?.value === 'delivery' ? 'block' : 'none';
+        });
+    });
+
+    loadData();
+    renderProducts();
+    updateCart();
+    updatePointsDisplay();
+    refreshOpenState();
+    setInterval(() => { refreshOpenState(); updateCart(); }, 60000);
+
+    // ★ ΕΔΩ ΕΙΝΑΙ Η ΛΟΓΙΚΗ ΠΟΥ ΑΝΟΙΓΕΙ ΤΑ MODALS ΑΠΟ ΤΟ WORKER ★
+    (function () {
+        const startParam = window.Telegram?.WebApp?.initDataUnsafe?.start_param
+            || new URLSearchParams(location.search).get('tgWebAppStartParam')
+            || (location.hash ? location.hash.slice(1) : '');
+        const lowerParam = (startParam || '').toLowerCase();
+        
+        if (['events', 'party', 'ekdiloseis'].includes(lowerParam)) {
+            openModal('evOverlay');
+        } else if (lowerParam === 'games') {
+            openModal('gamesOverlay');
+        } else if (lowerParam === 'pricelist' || lowerParam === 'menu') {
+            buildPricelist(); 
+            openModal('plOverlay');
+        } else if (lowerParam === 'offers') {
+            openModal('offersOverlay');
+        }
+    })();
+
+    if (!isInTelegram) {
+        document.getElementById('tgBanner').style.display = 'block';
+        const tgNote = document.getElementById('tgNote');
+        if (tgNote) tgNote.style.display = 'block';
+    }
+
+    (function () {
+        const banner = document.getElementById('a2hsBanner');
+        const btn = document.getElementById('a2hsBtn');
+        const closeBtn = document.getElementById('a2hsClose');
+        const LS_A2HS = 'kv_a2hs_dismissed';
+        if (localStorage.getItem(LS_A2HS)) return;
+
+        let deferredPrompt = null;
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        const inStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+
+        function show() { banner.style.display = 'flex'; }
+
+        if (tgApp && typeof tgApp.addToHomeScreen === 'function' && isInTelegram) {
+            if (typeof tgApp.checkHomeScreenStatus === 'function') {
+                tgApp.checkHomeScreenStatus(status => { if (status !== 'added') show(); });
+            } else show();
+            btn.onclick = () => { tgApp.addToHomeScreen(); };
+        } else if (!isInTelegram && !inStandalone) {
+            window.addEventListener('beforeinstallprompt', e => {
+                e.preventDefault();
+                deferredPrompt = e;
+                show();
+            });
+            if (isIOS) {
+                show();
+                btn.onclick = () => alert('📲 Για να προσθέσεις το Καφέ Βόλτα στην αρχική οθόνη:\n\n1. Πάτα το κουμπί Κοινοποίησης (τετράγωνο με βελάκι ↑) στο Safari\n2. Διάλεξε «Προσθήκη στην οθόνη Αφετηρίας»\n3. Πάτα «Προσθήκη»');
+            } else {
+                btn.onclick = () => {
+                    if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; banner.style.display = 'none'; }
+                    else alert('📲 Άνοιξε το μενού του browser (⋮) και διάλεξε «Προσθήκη στην αρχική οθόνη».');
+                };
+            }
+        }
+
+        closeBtn.onclick = () => { banner.style.display = 'none'; localStorage.setItem(LS_A2HS, '1'); };
+    })();
+
+    if ('serviceWorker' in navigator && !isInTelegram) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    (async () => {
+        const tgId = tgUser?.id;
+        if (!tgId) return;
+        try {
+            const r = await fetch(`${WORKER_URL}/points?id=${tgId}`);
+            const d = await r.json();
+            if (d.success && typeof d.points === 'number') {
+                setPoints(d.points);
+                updateCart();
+            }
+        } catch (e) { /* offline */ }
+    })();
+</script>
+
+<!-- ★★★ AZIRAM — 3D AVATAR, ΠΡΟΣΑΡΜΟΓΗ & ΠΕΡΙΠΛΑΝΗΣΗ ΣΤΗ ΣΕΛΙΔΑ ★★★ -->
+<script>
+    (function() {
+        'use strict';
+
+        const canvas = document.getElementById("girl-canvas");
+        const wrapper = document.getElementById("girl-wrapper");
+        const speechEl = document.getElementById("speech");
+        const speechText = document.getElementById("speechText");
+
+        let renderer, scene, camera, girl, girlCore, hairGroup, accessoryGroup, dressMesh, shoeMaterial, eyeL, eyeR, mouthMesh;
+        let sockets = {};
+        let petState = 'stand';       // 'stand' | 'walk' | 'hop'
+        let petStateTimer = 3;
+        let faceDir = 1;
+        let speechTimer = null;
+
+        const SKIN = 0xffd9bd;
+        const BLONDE = 0xf6cf5e;
+
+        /* ================= ΠΡΟΣΑΡΜΟΓΗ / SHOP DATA (χωρίς κόστος — όλα διαθέσιμα) ================= */
+        const AZ_ITEMS = {
+            pet_hair: [
+                { id: 'hair_pigtails', el: 'Κοτσιδάκια', icon: '👧' },
+                { id: 'hair_ponytail', el: 'Αλογοουρά', icon: '🎀' },
+                { id: 'hair_buns', el: 'Κοκοράκια', icon: '🥟' },
+                { id: 'hair_long', el: 'Μακριά', icon: '💁‍♀️' },
+                { id: 'hair_bob', el: 'Καρέ', icon: '💇‍♀️' },
+                { id: 'hair_braids', el: 'Πλεξούδες', icon: '🧶' },
+                { id: 'hair_curly', el: 'Σγουρά', icon: '➰' },
+                { id: 'hair_rainbow', el: 'Ουράνιο Τόξο', icon: '🌈' },
+                { id: 'hair_star', el: 'Αστεράκια', icon: '⭐' },
+                { id: 'hair_princess', el: 'Πριγκίπισσα', icon: '👸' }
+            ],
+            pet_clothes: [
+                { id: 'cl_none', el: 'Ροζ Φόρεμα', icon: '👗' },
+                { id: 'cl_dress_red', el: 'Κόκκινο Φόρεμα', icon: '❤️' },
+                { id: 'cl_dress_blue', el: 'Μπλε Φόρεμα', icon: '💙' },
+                { id: 'cl_dress_yellow', el: 'Κίτρινο Φόρεμα', icon: '💛' },
+                { id: 'cl_hat', el: 'Καπελάκι', icon: '🧢' },
+                { id: 'cl_glasses', el: 'Γυαλάκια', icon: '👓' },
+                { id: 'cl_scarf', el: 'Κασκόλ', icon: '🧣' },
+                { id: 'cl_bow', el: 'Φιογκάκι', icon: '🎀' },
+                { id: 'cl_crown', el: 'Στέμμα', icon: '👑' }
+            ],
+            pet_shoes: [
+                { id: 'shoe_wood', el: 'Ξύλινο Καφέ', icon: '🪵', color: '#8B5A2B' },
+                { id: 'shoe_whitered', el: 'Άσπρο-Κόκκινο', icon: '🍬', color: '#D32F2F' },
+                { id: 'shoe_whitegreen', el: 'Άσπρο-Πράσινο', icon: '🍵', color: '#388E3C' },
+                { id: 'shoe_zebra', el: 'Ζέβρα', icon: '🦓', color: '#3A3A3A' },
+                { id: 'shoe_neon', el: 'Νέον', icon: '⚡', color: '#FF00FF' },
+                { id: 'shoe_rainbow', el: 'Ουράνιο Τόξο', icon: '🌈', color: '#FF6B6B' },
+                { id: 'shoe_gold', el: 'Χρυσό', icon: '🏆', color: '#FFD700' },
+                { id: 'shoe_galaxy', el: 'Γαλαξίας', icon: '🌌', color: '#6B3FA0' },
+                { id: 'shoe_ice', el: 'Παγωμένο', icon: '🧊', color: '#00BCD4' },
+                { id: 'shoe_lava', el: 'Λάβα', icon: '🌋', color: '#FF4500' }
+            ],
+            pet_props: [
+                { id: 'prop_none', el: 'Τίποτα', icon: '🚫' },
+                { id: 'prop_lollipop', el: 'Γλειφιτζούρι', icon: '🍭' },
+                { id: 'prop_icecream', el: 'Παγωτό', icon: '🍦' },
+                { id: 'prop_balloon', el: 'Μπαλόνι', icon: '🎈' },
+                { id: 'prop_wand', el: 'Μαγικό Ραβδί', icon: '🪄' },
+                { id: 'prop_flower', el: 'Λουλούδι', icon: '🌼' }
+            ]
+        };
+
+        const AZ_SAVE_KEY = 'aziram-outfit-v1';
+        function loadOutfit() {
+            try {
+                const raw = localStorage.getItem(AZ_SAVE_KEY);
+                if (raw) return Object.assign({ pet_hair: 'hair_pigtails', pet_clothes: 'cl_none', pet_shoes: 'shoe_wood', pet_props: 'prop_none' }, JSON.parse(raw));
+            } catch (e) {}
+            return { pet_hair: 'hair_pigtails', pet_clothes: 'cl_none', pet_shoes: 'shoe_wood', pet_props: 'prop_none' };
+        }
+        function saveOutfit() {
+            try { localStorage.setItem(AZ_SAVE_KEY, JSON.stringify(outfit)); } catch (e) {}
+        }
+        let outfit = loadOutfit();
+
+        /* ================= SPEECH BUBBLE ================= */
+        function showSpeech(text, duration) {
+            if (document.body.classList.contains('no-scroll')) return;
+            if (speechTimer) clearTimeout(speechTimer);
+            speechText.innerText = text;
+            speechEl.style.marginLeft = '0px';
+            speechEl.classList.add("visible");
+            requestAnimationFrame(function() {
+                const rect = speechEl.getBoundingClientRect();
+                const margin = 8;
+                let shift = 0;
+                if (rect.left < margin) shift = margin - rect.left;
+                else if (rect.right > window.innerWidth - margin) shift = (window.innerWidth - margin) - rect.right;
+                if (shift !== 0) speechEl.style.marginLeft = shift + 'px';
+            });
+            speechTimer = setTimeout(function() {
+                speechEl.classList.remove("visible");
+            }, duration);
+        }
+        window.azSpeak = showSpeech;
+
+        /* ================= 3D MODEL ================= */
+        function createGirl() {
+            const petGroup = new THREE.Group();
+            petGroup.scale.set(0.9, 0.9, 0.9);
+            const core = new THREE.Group();
+            const headMat = new THREE.MeshPhongMaterial({ color: SKIN, shininess: 18 });
+            const limbMat = new THREE.MeshPhongMaterial({ color: SKIN, shininess: 18 });
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 32, 32), headMat);
+            head.position.y = 0.95;
+            core.add(head);
+            const nose = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 12), new THREE.MeshPhongMaterial({ color: 0xf7c5a5 }));
+            nose.position.set(0, 0.92, 0.45);
+            core.add(nose);
+
+            function makeEye(x) {
+                const e = new THREE.Group();
+                const white = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+                const iris = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 16), new THREE.MeshPhongMaterial({ color: 0x3a76c9, shininess: 90 }));
+                iris.position.z = 0.06;
+                const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 10), new THREE.MeshBasicMaterial({ color: 0x111111 }));
+                pupil.position.z = 0.1;
+                const hl = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+                hl.position.set(0.028, 0.03, 0.115);
+                e.add(white, iris, pupil, hl);
+                e.position.set(x, 1.03, 0.36);
+                return e;
+            }
+            eyeL = makeEye(-0.17);
+            eyeR = makeEye(0.17);
+            core.add(eyeL, eyeR);
+
+            mouthMesh = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 14), new THREE.MeshBasicMaterial({ color: 0xc0392b }));
+            mouthMesh.position.set(0, 0.79, 0.41);
+            mouthMesh.scale.set(1, 0.3, 0.3);
+            core.add(mouthMesh);
+
+            const blushMat = new THREE.MeshBasicMaterial({ color: 0xff9caa, transparent: true, opacity: 0.55 });
+            const bl = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), blushMat);
+            bl.position.set(-0.3, 0.88, 0.34);
+            bl.scale.z = 0.3;
+            const br = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), blushMat);
+            br.position.set(0.3, 0.88, 0.34);
+            br.scale.z = 0.3;
+            core.add(bl, br);
+
+            hairGroup = new THREE.Group();
+            hairGroup.position.y = 0.95;
+            core.add(hairGroup);
+
+            accessoryGroup = new THREE.Group();
+            core.add(accessoryGroup);
+
+            dressMesh = new THREE.Mesh(new THREE.ConeGeometry(0.52, 0.95, 24), new THREE.MeshPhongMaterial({ color: 0xe8639c, shininess: 30 }));
+            dressMesh.position.y = 0.08;
+            core.add(dressMesh);
+            const collar = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.05, 10, 20), new THREE.MeshPhongMaterial({ color: 0xffffff }));
+            collar.rotation.x = Math.PI / 2;
+            collar.position.y = 0.53;
+            core.add(collar);
+
+            sockets = {
+                handL: new THREE.Group(),
+                handR: new THREE.Group(),
+                footL: new THREE.Group(),
+                footR: new THREE.Group(),
+                prop: new THREE.Group()
+            };
+
+            sockets.handL.position.set(-0.30, 0.38, 0);
+            const armL = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 14), limbMat);
+            armL.scale.set(1, 2.7, 1);
+            armL.position.y = -0.2;
+            const handL = new THREE.Mesh(new THREE.SphereGeometry(0.1, 14, 14), limbMat);
+            handL.position.y = -0.44;
+            sockets.handL.add(armL, handL);
+            sockets.handL.rotation.z = 0.35;
+            core.add(sockets.handL);
+
+            sockets.handR.position.set(0.30, 0.38, 0);
+            const armR = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 14), limbMat);
+            armR.scale.set(1, 2.7, 1);
+            armR.position.y = -0.2;
+            const handR = new THREE.Mesh(new THREE.SphereGeometry(0.1, 14, 14), limbMat);
+            handR.position.y = -0.44;
+            sockets.handR.add(armR, handR);
+            sockets.handR.rotation.z = -0.35;
+            core.add(sockets.handR);
+
+            sockets.prop.position.set(0.02, -0.44, 0.12);
+            sockets.handR.add(sockets.prop);
+
+            shoeMaterial = new THREE.MeshPhongMaterial({ color: 0xd23b52, shininess: 60 });
+            sockets.footL.position.set(-0.16, -0.42, 0);
+            const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.58, 12), limbMat);
+            legL.position.y = -0.28;
+            const shoeL = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 14), shoeMaterial);
+            shoeL.scale.set(1, 0.7, 1.4);
+            shoeL.position.set(0, -0.58, 0.04);
+            sockets.footL.add(legL, shoeL);
+            core.add(sockets.footL);
+
+            sockets.footR.position.set(0.16, -0.42, 0);
+            const legR = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.58, 12), limbMat);
+            legR.position.y = -0.28;
+            const shoeR = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 14), shoeMaterial);
+            shoeR.scale.set(1, 0.7, 1.4);
+            shoeR.position.set(0, -0.58, 0.04);
+            sockets.footR.add(legR, shoeR);
+            core.add(sockets.footR);
+
+            petGroup.add(core);
+            girlCore = core;
+            petGroup.rotation.x = 0.12;
+            return petGroup;
+        }
+
+        function hairMat(color) { return new THREE.MeshPhongMaterial({ color: color, shininess: 55 }); }
+
+        function buildHair(styleId) {
+            while (hairGroup.children.length > 0) hairGroup.remove(hairGroup.children[0]);
+            const blonde = hairMat(BLONDE);
+            const blondeDark = hairMat(0xe0b53f);
+            const tieMat = new THREE.MeshPhongMaterial({ color: 0xff4f8b, shininess: 70 });
+
+            function addCap(mat) {
+                const m = mat || blonde;
+                const cap = new THREE.Mesh(new THREE.SphereGeometry(0.49, 28, 18, 0, Math.PI * 2, 0, Math.PI / 2.2), m);
+                cap.position.set(0, 0.1, -0.06);
+                hairGroup.add(cap);
+                const back = new THREE.Mesh(new THREE.SphereGeometry(0.47, 24, 16, 0, Math.PI * 2, 0, Math.PI / 1.6), m);
+                back.position.set(0, 0.04, -0.16);
+                hairGroup.add(back);
+                const bangs = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), m);
+                bangs.scale.set(1.4, 0.42, 0.55);
+                bangs.position.set(0, 0.4, 0.26);
+                hairGroup.add(bangs);
+            }
+            function makeTail(x, mats) {
+                const tail = new THREE.Group();
+                tail.position.set(x, 0.0, -0.14);
+                const tie = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.028, 10, 16), tieMat);
+                tie.rotation.y = Math.PI / 2;
+                tail.add(tie);
+                const sizes = [0.15, 0.13, 0.1];
+                for (let i = 0; i < 3; i++) {
+                    const s = new THREE.Mesh(new THREE.SphereGeometry(sizes[i], 14, 14), (mats && mats[i]) ? mats[i] : (i === 1 ? blondeDark : blonde));
+                    s.position.y = -0.12 - i * 0.19;
+                    s.position.x = Math.sign(x) * 0.04 * i;
+                    tail.add(s);
+                }
+                tail.rotation.z = Math.sign(x) * -0.3;
+                hairGroup.add(tail);
+            }
+
+            if (styleId === 'hair_ponytail') {
+                addCap();
+                const tail = new THREE.Group();
+                tail.position.set(0, 0.32, -0.44);
+                const tie = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.035, 10, 16), tieMat);
+                tie.rotation.x = Math.PI / 2;
+                tail.add(tie);
+                for (let i = 0; i < 4; i++) {
+                    const s = new THREE.Mesh(new THREE.SphereGeometry(0.17 - i * 0.03, 14, 14), i % 2 ? blondeDark : blonde);
+                    s.position.set(0, -0.16 - i * 0.18, -0.05 - i * 0.05);
+                    tail.add(s);
+                }
+                hairGroup.add(tail);
+            } else if (styleId === 'hair_buns') {
+                addCap();
+                [-0.32, 0.32].forEach(function(x) {
+                    const bun = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), blonde);
+                    bun.position.set(x, 0.44, -0.08);
+                    const tie = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.026, 8, 16), tieMat);
+                    tie.position.copy(bun.position);
+                    tie.position.y -= 0.1;
+                    tie.rotation.x = Math.PI / 2;
+                    hairGroup.add(bun, tie);
+                });
+            } else if (styleId === 'hair_long') {
+                addCap();
+                const back = new THREE.Mesh(new THREE.SphereGeometry(0.4, 20, 16), blonde);
+                back.scale.set(1.05, 2.0, 0.5);
+                back.position.set(0, -0.5, -0.3);
+                hairGroup.add(back);
+            } else if (styleId === 'hair_bob') {
+                addCap();
+                [-0.42, 0.42].forEach(function(x) {
+                    const side = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 14), blonde);
+                    side.scale.set(0.7, 1.6, 0.8);
+                    side.position.set(x, -0.06, -0.06);
+                    hairGroup.add(side);
+                });
+                const backLow = new THREE.Mesh(new THREE.SphereGeometry(0.32, 18, 14), blondeDark);
+                backLow.scale.set(1.2, 0.9, 0.6);
+                backLow.position.set(0, -0.14, -0.26);
+                hairGroup.add(backLow);
+            } else if (styleId === 'hair_braids') {
+                addCap();
+                [-0.48, 0.48].forEach(function(x) {
+                    const braid = new THREE.Group();
+                    braid.position.set(x, 0.0, -0.12);
+                    for (let i = 0; i < 5; i++) {
+                        const s = new THREE.Mesh(new THREE.SphereGeometry(0.09 - i * 0.007, 12, 12), i % 2 ? blondeDark : blonde);
+                        s.position.set(Math.sin(i * 1.6) * 0.045, -0.1 - i * 0.14, 0);
+                        braid.add(s);
+                    }
+                    const tie = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.022, 8, 14), tieMat);
+                    tie.position.y = -0.76;
+                    braid.add(tie);
+                    braid.rotation.z = Math.sign(x) * -0.18;
+                    hairGroup.add(braid);
+                });
+            } else if (styleId === 'hair_curly') {
+                addCap();
+                for (let i = 0; i < 16; i++) {
+                    const a = i / 16 * Math.PI * 2;
+                    const px = Math.cos(a) * 0.4;
+                    const pz = Math.sin(a) * 0.38 - 0.1;
+                    if (pz > 0.18 && Math.abs(px) < 0.32) continue;
+                    const curl = new THREE.Mesh(new THREE.SphereGeometry(0.13 + Math.random() * 0.05, 12, 12), i % 2 ? blondeDark : blonde);
+                    curl.position.set(px, 0.2 + Math.sin(i * 2.7) * 0.2, pz);
+                    hairGroup.add(curl);
+                }
+            } else if (styleId === 'hair_rainbow') {
+                addCap();
+                makeTail(-0.5, [hairMat(0xff4d6d), hairMat(0xffb347), hairMat(0x7bd94b)]);
+                makeTail(0.5, [hairMat(0x4da6ff), hairMat(0xb26bff), hairMat(0xff6fd8)]);
+            } else if (styleId === 'hair_star') {
+                addCap();
+                makeTail(-0.5);
+                makeTail(0.5);
+                const starMat = new THREE.MeshBasicMaterial({ color: 0xffe066 });
+                [-0.3, 0.3].forEach(function(x) {
+                    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.08), starMat);
+                    star.position.set(x, 0.44, 0.2);
+                    hairGroup.add(star);
+                });
+            } else if (styleId === 'hair_princess') {
+                addCap();
+                const back = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 16), blonde);
+                back.scale.set(1.1, 2.2, 0.5);
+                back.position.set(0, -0.55, -0.3);
+                hairGroup.add(back);
+                const tiara = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.032, 10, 24, Math.PI), new THREE.MeshPhongMaterial({ color: 0xffd700, shininess: 100 }));
+                tiara.position.set(0, 0.44, 0.06);
+                tiara.rotation.x = -1.15;
+                const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.055), new THREE.MeshPhongMaterial({ color: 0xff2d78, shininess: 120 }));
+                gem.position.set(0, 0.53, 0.22);
+                hairGroup.add(tiara, gem);
+            } else {
+                addCap();
+                makeTail(-0.5);
+                makeTail(0.5);
+            }
+        }
+
+        function equipClothes(itemId) {
+            if (!girl) return;
+            while (accessoryGroup.children.length > 0) accessoryGroup.remove(accessoryGroup.children[0]);
+            const dressColors = { 'cl_none': 0xe8639c, 'cl_dress_red': 0xd93b3b, 'cl_dress_blue': 0x3d6fd9, 'cl_dress_yellow': 0xf2c53d };
+            if (dressColors[itemId] !== undefined) { dressMesh.material.color.setHex(dressColors[itemId]); return; }
+            if (itemId === 'cl_hat') {
+                const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.04, 20), new THREE.MeshPhongMaterial({ color: 0x3d6fd9 }));
+                brim.position.set(0, 1.36, 0.06);
+                const top = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhongMaterial({ color: 0x3d6fd9 }));
+                top.position.set(0, 1.36, 0.06);
+                accessoryGroup.add(brim, top);
+            } else if (itemId === 'cl_glasses') {
+                const gMat = new THREE.MeshPhongMaterial({ color: 0xd23b52 });
+                const ringL = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.022, 10, 20), gMat);
+                ringL.position.set(-0.17, 1.03, 0.44);
+                const ringR = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.022, 10, 20), gMat);
+                ringR.position.set(0.17, 1.03, 0.44);
+                const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.025, 0.025), gMat);
+                bridge.position.set(0, 1.05, 0.45);
+                accessoryGroup.add(ringL, ringR, bridge);
+            } else if (itemId === 'cl_scarf') {
+                const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.08, 12, 20), new THREE.MeshPhongMaterial({ color: 0xdd2244 }));
+                scarf.position.set(0, 0.53, 0);
+                scarf.rotation.x = Math.PI / 2;
+                accessoryGroup.add(scarf);
+            } else if (itemId === 'cl_bow') {
+                const bMat = new THREE.MeshPhongMaterial({ color: 0xff4f8b, shininess: 60 });
+                const wingL = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), bMat);
+                wingL.scale.set(1.3, 0.7, 0.5);
+                wingL.position.set(-0.12, 1.42, 0.12);
+                const wingR = wingL.clone();
+                wingR.position.x = 0.12;
+                const knot = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), bMat);
+                knot.position.set(0, 1.42, 0.14);
+                accessoryGroup.add(wingL, wingR, knot);
+            } else if (itemId === 'cl_crown') {
+                const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.24, 0.3, 8, 1, true), new THREE.MeshPhongMaterial({ color: 0xffd700, side: THREE.DoubleSide, shininess: 100 }));
+                crown.position.set(0, 1.5, 0);
+                accessoryGroup.add(crown);
+            }
+        }
+
+        function equipShoes(itemId) {
+            if (!girl || !shoeMaterial) return;
+            const item = AZ_ITEMS.pet_shoes.find(function(s) { return s.id === itemId; });
+            if (item && item.color) shoeMaterial.color.set(item.color);
+        }
+
+        function equipProp(itemId) {
+            if (!girl) return;
+            while (sockets.prop.children.length > 0) sockets.prop.remove(sockets.prop.children[0]);
+            if (itemId === 'prop_lollipop') {
+                const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.5), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+                stick.position.y = 0.2;
+                const candy = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), new THREE.MeshPhongMaterial({ color: 0xff0055, shininess: 90 }));
+                candy.position.y = 0.5;
+                candy.scale.z = 0.4;
+                sockets.prop.add(stick, candy);
+            } else if (itemId === 'prop_icecream') {
+                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.32, 16), new THREE.MeshPhongMaterial({ color: 0xcd853f }));
+                cone.rotation.x = Math.PI;
+                cone.position.y = 0.16;
+                const scoop = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), new THREE.MeshPhongMaterial({ color: 0xffaaaa }));
+                scoop.position.y = 0.38;
+                sockets.prop.add(cone, scoop);
+            } else if (itemId === 'prop_balloon') {
+                const g = new THREE.Group();
+                const string = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.7), new THREE.MeshBasicMaterial({ color: 0xdddddd }));
+                string.position.y = 0.35;
+                const balloon = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), new THREE.MeshPhongMaterial({ color: 0xff3355, shininess: 80 }));
+                balloon.position.y = 0.85;
+                balloon.scale.y = 1.15;
+                g.add(string, balloon);
+                sockets.prop.add(g);
+            } else if (itemId === 'prop_wand') {
+                const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.5), new THREE.MeshPhongMaterial({ color: 0x5a3a1a }));
+                stick.position.y = 0.2;
+                const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.1), new THREE.MeshBasicMaterial({ color: 0xffe066 }));
+                star.position.y = 0.5;
+                const g = new THREE.Group();
+                g.add(stick, star);
+                sockets.prop.add(g);
+            } else if (itemId === 'prop_flower') {
+                const g = new THREE.Group();
+                const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.4), new THREE.MeshPhongMaterial({ color: 0x2e6b14 }));
+                stem.position.y = 0.16;
+                g.add(stem);
+                const petalMat = new THREE.MeshPhongMaterial({ color: 0xFFFFFF, side: THREE.DoubleSide });
+                for (let p = 0; p < 10; p++) {
+                    const a = p / 10 * Math.PI * 2;
+                    const petal = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), petalMat);
+                    petal.scale.set(0.45, 1.4, 0.14);
+                    petal.position.set(Math.cos(a) * 0.075, 0.4 + Math.sin(a) * 0.075, 0);
+                    petal.rotation.z = a - Math.PI / 2;
+                    g.add(petal);
+                }
+                const center = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), new THREE.MeshPhongMaterial({ color: 0xF5C518 }));
+                center.position.y = 0.4;
+                center.scale.z = 0.55;
+                g.add(center);
+                sockets.prop.add(g);
+            }
+        }
+
+        function applyOutfit() {
+            buildHair(outfit.pet_hair);
+            equipClothes(outfit.pet_clothes);
+            equipShoes(outfit.pet_shoes);
+            equipProp(outfit.pet_props);
+        }
+
+        /* ================= ΠΕΡΙΠΛΑΝΗΣΗ ΣΤΟ ΚΑΤΩ ΜΕΡΟΣ ΤΗΣ ΟΘΟΝΗΣ (ΟΡΙΖΟΝΤΙΑ) ================= */
+        function scheduleWander() {
+            const w = wrapper.offsetWidth || 170;
+            const h = wrapper.offsetHeight || 170;
+            const maxLeft = Math.max(20, window.innerWidth - w - 20);
+            const fixedTop = Math.max(20, window.innerHeight - h - 24);
+            const targetLeft = 10 + Math.random() * (maxLeft - 10);
+
+            const curLeft = wrapper.offsetLeft;
+            faceDir = targetLeft >= curLeft ? 1 : -1;
+            petState = 'walk';
+
+            wrapper.style.left = targetLeft + 'px';
+            wrapper.style.top = fixedTop + 'px';
+
+            const dist = Math.abs(targetLeft - curLeft);
+            const walkDuration = Math.min(4200, Math.max(1400, dist * 6));
+            wrapper.style.transitionDuration = (walkDuration / 1000) + 's';
+
+            setTimeout(function() {
+                petState = (Math.random() < 0.2) ? 'hop' : 'stand';
+                const pause = 3000 + Math.random() * 4000;
+                setTimeout(function() {
+                    petState = 'stand';
+                    scheduleWander();
+                }, petState === 'hop' ? 900 : pause);
+            }, walkDuration);
+        }
+
+        /* ================= ΜΗΝΥΜΑΤΑ ΤΟΥ AZIRAM ================= */
+        const GREETINGS = [
+            "Καλώς ήρθατε στο Καφέ Βόλτα! ☕ Είμαι η Aziram, πώς μπορώ να σας εξυπηρετήσω;",
+            "Κάθε παραγγελία σου χαρίζει διαμάντια: 1€ = 1💎 και δεν μηδενίζονται ποτέ! 💎",
+            "Μάζεψε διαμάντια και εξαργύρωσέ τα σε εκπτώσεις 2,50€ ή 4,00€! Δες τις Προσφορές! 📣",
+            "Το Crepe Times ισχύει μόνιμα, χωρίς ημερομηνία λήξης! 🥞♾️",
+            "3 κρέπες = ΔΩΡΟ 1 ακόμα κρέπα Σοκολάτα-Μπισκότο! 🥞🎁",
+            "Θέλετε να κεράσετε έναν φίλο; Μπείτε στο καλάθι και επιλέξτε 'κέρασμα'! 🎁",
+            "Κλείσε παιδικό πάρτυ γενεθλίων σε δικό μας εξωτερικό χώρο με γκαζόν, κούνιες και τραμπολίνο! 🎈",
+            "Έχουμε χώρο έως 80+ ατόμων για εκδηλώσεις, ομιλίες και παρουσιάσεις! 🎤",
+            "Πατήστε 'Aziram' κάτω αριστερά και δείτε το δικό μου shop με αξεσουάρ για να με ντύσετε! 🎨👗",
+            "Κάνε κλικ επάνω μου για να συζητήσουμε μέσα από το Chat Bot! 💬",
+            "Ήπιατε τον ελληνικό σας; Δοκιμάστε την ψηφιακή μας Καφεμαντεία! 🔮"
+        ];
+        const INTRO_SEQUENCE = [
+            "Καλώς ήρθατε στο Καφέ Βόλτα! ☕ Είμαι η Aziram, πώς μπορώ να σας εξυπηρετήσω;",
+            "Μάζεψε διαμάντια και εξαργύρωσέ τα σε εκπτώσεις 2,50€ ή 4,00€! Δες τις Προσφορές! 📣",
+            "Το Crepe Times ισχύει μόνιμα, χωρίς ημερομηνία λήξης! 🥞♾️",
+            "Κλείσε παιδικό πάρτυ γενεθλίων σε δικό μας εξωτερικό χώρο με γκαζόν, κούνιες και τραμπολίνο! 🎈",
+            "Θέλετε να κεράσετε έναν φίλο; Μπείτε στο καλάθι και επιλέξτε 'κέρασμα'! 🎁",
+            "Κάνε κλικ επάνω μου για να συζητήσουμε μέσα από το Chat Bot! 💬"
+        ];
+        const GREET_GAP = 10000;
+        let lastGreetIdx = -1;
+        function randomGreeting() {
+            let i;
+            do { i = Math.floor(Math.random() * GREETINGS.length); } while (i === lastGreetIdx && GREETINGS.length > 1);
+            lastGreetIdx = i;
+            return GREETINGS[i];
+        }
+        function scheduleGreetings() {
+            INTRO_SEQUENCE.forEach(function(msg, i) {
+                setTimeout(function() { showSpeech(msg, GREET_GAP - 700); }, 600 + i * GREET_GAP);
+            });
+            setTimeout(function() {
+                setInterval(function() { showSpeech(randomGreeting(), GREET_GAP - 700); }, GREET_GAP);
+            }, 600 + INTRO_SEQUENCE.length * GREET_GAP);
+        }
+
+        /* ================= ΑΡΧΙΚΗ ΤΟΠΟΘΕΤΗΣΗ ΣΤΟ ΚΑΤΩ ΜΕΡΟΣ ΤΗΣ ΟΘΟΝΗΣ (ΧΩΡΙΣ ΚΙΝΗΣΗ) ================= */
+        function placeAtBottomInstant() {
+            const w = wrapper.offsetWidth || 170;
+            const h = wrapper.offsetHeight || 170;
+            const fixedTop = Math.max(20, window.innerHeight - h - 24);
+            const startLeft = Math.max(20, Math.round((window.innerWidth - w) / 2));
+            wrapper.style.transition = 'none';
+            wrapper.style.left = startLeft + 'px';
+            wrapper.style.top = fixedTop + 'px';
+            void wrapper.offsetWidth;
+            wrapper.style.transition = '';
+        }
+
+        /* ================= INIT & RENDER LOOP ================= */
+        function initAvatar() {
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(canvas.parentElement.clientWidth, canvas.parentElement.clientHeight);
+
+            scene = new THREE.Scene();
+            scene.background = null;
+            camera = new THREE.PerspectiveCamera(30, canvas.parentElement.clientWidth / canvas.parentElement.clientHeight, 0.1, 120);
+            camera.position.set(0, 0.95, 4.85);
+            camera.lookAt(0, 0.1, 0);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+            const sun = new THREE.DirectionalLight(0xfff2cc, 0.9);
+            sun.position.set(4, 10, 7);
+            scene.add(sun);
+
+            girl = createGirl();
+            applyOutfit();
+            scene.add(girl);
+
+            placeAtBottomInstant();
+            scheduleGreetings();
+            setTimeout(scheduleWander, 600 + INTRO_SEQUENCE.length * GREET_GAP + 800);
+
+            window.addEventListener('resize', function() {
+                const w = canvas.parentElement.clientWidth;
+                const h = canvas.parentElement.clientHeight;
+                renderer.setSize(w, h);
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+            });
+
+            requestAnimationFrame(loop);
+        }
+
+        function loop(t) {
+            const dt = 0.016;
+            if (girl) {
+                const core = girlCore;
+                if (petState === 'walk') {
+                    girl.rotation.y += ((faceDir > 0 ? 0.6 : -0.9) - girl.rotation.y) * 0.12;
+                    core.position.y = Math.abs(Math.sin(t * 0.014)) * 0.09;
+                    sockets.footL.rotation.x = Math.sin(t * 0.014) * 0.6;
+                    sockets.footR.rotation.x = -Math.sin(t * 0.014) * 0.6;
+                    mouthMesh.scale.set(1, 0.3, 0.3);
+                } else if (petState === 'hop') {
+                    core.position.y = Math.abs(Math.sin(t * 0.02)) * 0.22;
+                    sockets.footL.rotation.x += (0 - sockets.footL.rotation.x) * 0.2;
+                    sockets.footR.rotation.x += (0 - sockets.footR.rotation.x) * 0.2;
+                } else {
+                    girl.rotation.y += (-0.2 - girl.rotation.y) * 0.08;
+                    core.position.y = Math.sin(t * 0.002) * 0.06;
+                    sockets.footL.rotation.x += (0 - sockets.footL.rotation.x) * 0.1;
+                    sockets.footR.rotation.x += (0 - sockets.footR.rotation.x) * 0.1;
+                }
+
+                const blink = Math.sin(t * 0.0035);
+                if (blink > 0.985) { eyeL.scale.y = 0.1; eyeR.scale.y = 0.1; }
+                else { eyeL.scale.y = 1; eyeR.scale.y = 1; }
+            }
+            if (renderer) renderer.render(scene, camera);
+            requestAnimationFrame(loop);
+        }
+
+        if (canvas) initAvatar();
+
+        /* ================= ΠΑΝΕΛ ΠΡΟΣΑΡΜΟΓΗΣ ================= */
+        const azPanel = document.getElementById('azPanel');
+        const azTabs = document.getElementById('azTabs');
+        const azGrid = document.getElementById('azGrid');
+        const azCustomizeBtn = document.getElementById('azCustomizeBtn');
+        const azCloseBtn = document.getElementById('azCloseBtn');
+        let currentAzTab = 'pet_hair';
+
+        function renderAzGrid() {
+            azGrid.innerHTML = '';
+            AZ_ITEMS[currentAzTab].forEach(function(item) {
+                const div = document.createElement('div');
+                div.className = 'az-item' + (outfit[currentAzTab] === item.id ? ' selected' : '');
+                div.innerHTML = '<span class="ic">' + item.icon + '</span>' + item.el;
+                div.onclick = function() {
+                    outfit[currentAzTab] = item.id;
+                    saveOutfit();
+                    if (currentAzTab === 'pet_hair') buildHair(item.id);
+                    else if (currentAzTab === 'pet_clothes') equipClothes(item.id);
+                    else if (currentAzTab === 'pet_shoes') equipShoes(item.id);
+                    else if (currentAzTab === 'pet_props') equipProp(item.id);
+                    renderAzGrid();
+                };
+                azGrid.appendChild(div);
+            });
+        }
+
+        if (azTabs) {
+            azTabs.querySelectorAll('.az-tab').forEach(function(tabEl) {
+                tabEl.onclick = function() {
+                    currentAzTab = tabEl.getAttribute('data-tab');
+                    azTabs.querySelectorAll('.az-tab').forEach(function(t2) { t2.classList.remove('active'); });
+                    tabEl.classList.add('active');
+                    renderAzGrid();
+                };
+            });
+        }
+
+        if (azCustomizeBtn) {
+            azCustomizeBtn.onclick = function(e) {
+                e.stopPropagation();
+                renderAzGrid();
+                azPanel.classList.add('open');
+            };
+        }
+        if (azCloseBtn) {
+            azCloseBtn.onclick = function() { azPanel.classList.remove('open'); };
+        }
+        if (azPanel) {
+            azPanel.addEventListener('click', function(e) {
+                if (e.target === azPanel) azPanel.classList.remove('open');
+            });
+        }
+    })();
+</script>
+</body>
+</html>
