@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Καφέ Βόλτα — Online Παραγγελίες</title>
-    <meta name="description" content="Παράγγειλε online & παρέλαβε χωρίς αναμονή! 💎 1€ = 1 διαμάντι · Crepe Times · 🥞 3 κρέπες = +1 ΔΩΡΟ. Φήκη Τρικάλων · 06:00–22:00">
+    <meta name="description" content="Παράγγειλε online & παρέλαβε χωρίς αναμονή! 💎 1€ = 1 διαμάντι · Crepe Times μόνιμα · 🥞 3 κρέπες = +1 ΔΩΡΟ, χωρίς ημερομηνία λήξης. Φήκη Τρικάλων · 06:00–22:00">
     <meta property="og:title" content="Καφέ Βόλτα ☕ Online Παραγγελίες & Διαμάντια">
-    <meta property="og:description" content="Ο καφές σου έτοιμος πριν φτάσεις! Μάζεψε διαμάντια. Έκπτωση 2,50€ ή 4,00€ · 🥞 3+1 ΔΩΡΟ · 🔮 Καφεμαντεία! Φήκη Τρικάλων · 06:00–22:00">
+    <meta property="og:description" content="Ο καφές σου έτοιμος πριν φτάσεις! Μάζεψε διαμάντια. Έκπτωση 2,50€ ή 4,00€ · 🥞 3+1 ΔΩΡΟ μόνιμα · 🔮 Καφεμαντεία! Φήκη Τρικάλων · 06:00–22:00">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://t.me/coffeevolta_bot/app">
     <meta property="og:image" content="https://volta.franklymadear.com/photo.png">
@@ -76,12 +76,12 @@
         .hero-btns-top .pricelist-btn:active { transform: scale(0.98); background: var(--soft); }
         
         .share-banner { max-width: 1100px; margin: 6px auto; padding: 0 16px; }
-        .share-banner-inner { background: #fffcf9; border: 2px dashed #d7ccc8; border-radius: 16px; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 4px 12px rgba(92, 58, 33, 0.05); }
-        .share-icon { font-size: 3.5rem; line-height: 1; margin-bottom: 4px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
-        .share-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
-        .share-text strong { color: var(--mocha); font-size: 1.3rem; font-family: 'Literata', serif; font-weight: 900; line-height: 1.2; }
-        .share-text span { color: var(--mocha); font-size: 1.05rem; line-height: 1.3; margin-top: 4px; }
-        .share-btn { background: #ff9800; color: #fff; border: none; border-radius: 999px; padding: 12px 24px; font-weight: 700; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(255,152,0,0.3); font-family: 'Commissioner', sans-serif; white-space: nowrap; transition: transform 0.2s; width: 100%; max-width: 280px; margin-top: 8px; }
+        .share-banner-inner { background: #fffcf9; border: 2px dashed #d7ccc8; border-radius: 16px; padding: 10px 14px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 12px rgba(92, 58, 33, 0.05); }
+        .share-icon { font-size: 1.8rem; line-height: 1; margin-bottom: 4px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+        .share-text { display: flex; flex-direction: column; align-items: flex-start; text-align: left; flex: 1; }
+        .share-text strong { color: var(--mocha); font-size: 1.05rem; font-family: 'Literata', serif; font-weight: 900; line-height: 1.2; }
+        .share-text span { color: var(--mocha); font-size: 0.9rem; line-height: 1.3; margin-top: 4px; }
+        .share-btn { background: #ff9800; color: #fff; border: none; border-radius: 999px; padding: 12px 24px; font-weight: 700; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(255,152,0,0.3); font-family: 'Commissioner', sans-serif; white-space: nowrap; transition: transform 0.2s; width: auto; max-width: 280px; margin-top: 0; padding: 10px 18px; }
         .share-btn:active { transform: scale(0.95); }
 
         .offers { max-width: 1100px; margin: 0 auto; padding: 8px 16px 4px; }
@@ -248,8 +248,8 @@
             bottom: 24px;
             left: 38%;
             z-index: 9999;
-            width: 170px;
-            height: 170px;
+            width: 130px;
+            height: 130px;
             cursor: grab;
             text-decoration: none;
             touch-action: none;
@@ -316,9 +316,18 @@
         }
         
         @media (max-width: 560px) {
-            #girl-wrapper { width: 120px; height: 120px; }
+            #girl-wrapper { width: 88px; height: 88px; }
             #speech { font-size: 12.5px; max-width: min(270px, 78vw); min-width: 150px; padding: 7px 12px; }
         }
+
+        body.no-scroll #girl-wrapper, body.no-scroll #azCustomizeBtn { opacity: 0; pointer-events: none; }
+        #girl-wrapper, #azCustomizeBtn { transition: opacity 0.25s; }
+        .p-img { width: 100%; height: 92px; object-fit: cover; border-radius: 10px; display: block; }
+        .product.soldout { opacity: 0.55; }
+        .soldout-tag { color: #c62828; font-weight: 800; font-size: 0.8rem; }
+        .search-wrap { max-width: 1100px; margin: 6px auto 0; padding: 0 16px; }
+        .search-wrap input { width: 100%; padding: 11px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font-family: inherit; font-size: 16px; }
+        #repeatOrderBtn { display: none; width: calc(100% - 32px); max-width: 1068px; margin: 8px auto 0; padding: 12px; border: none; border-radius: 999px; background: #2e7d32; color: #fff; font-weight: 800; font-size: 0.95rem; cursor: pointer; font-family: inherit; }
 
         /* ★★★ Aziram customize button & panel ★★★ */
         #azCustomizeBtn {
@@ -426,7 +435,7 @@
     <div class="hero-btns-top">
         <button class="pricelist-btn" id="openPricelist">📋 Τιμοκατάλογος</button>
         <button class="pricelist-btn" id="openOffers">📣 Προσφορές</button>
-        <button class="pricelist-btn treat-btn" id="openTreatInfo" style="color: #e65100; border-color: #ff9800;">🎁 Διαδικασία πως θα κεράσεις</button>
+        <button class="pricelist-btn treat-btn" id="openTreatInfo" style="color: #e65100; border-color: #ff9800;">🎁 Διαδικασία: πώς θα κεράσεις</button>
     </div>
 </section>
 
@@ -486,7 +495,7 @@
     <div class="promo-banner-inner">
         <div class="promo-title">Crepe Times</div>
         <div class="promo-text">
-            <strong>3+1 ΔΩΡΟ</strong> Κρέπες (με έξτρα υλικό)
+            <strong>3+1 ΔΩΡΟ</strong> Κρέπες (με έξτρα υλικό) · ♾️ Μόνιμη προσφορά
         </div>
     </div>
 </section>
@@ -602,10 +611,32 @@
                 <ul style="font-size: 0.85rem; margin-left: 18px; margin-top: 6px; color: #4d4336; line-height: 1.6;">
                     <li><strong>3+1 Κρέπες:</strong> Στις 3 κρέπες <strong>(που έχουν επιπλέον μπισκότο ή παγωτό)</strong>, ΔΩΡΟ 1 κρέπα Σοκολάτα-Μπισκότο.</li>
                 </ul>
-                <div style="background:#fff3e0; border:1px dashed #ff9800; padding:10px; border-radius:8px; text-align:center; font-weight:700; font-size:0.85rem; color:#e65100; margin-top:10px;">
-                    ⏳ Λήξη προσφορών: 31 Αυγούστου<br>
-                    <span id="crepeTimer" style="font-size:1.2rem; display:block; margin-top:4px;">--:--:--</span>
+                <div style="background:#e8f5e9; border:1px dashed #43a047; padding:10px; border-radius:8px; text-align:center; font-weight:700; font-size:0.85rem; color:#2e7d32; margin-top:10px;">
+                    ♾️ Η προσφορά ισχύει μόνιμα<br>
+                    <span style="font-size:1.05rem; display:block; margin-top:4px;">Χωρίς ημερομηνία λήξης — κάθε μέρα, όλο τον χρόνο!</span>
                 </div>
+            </div>
+
+            <div class="ev-sec">
+                <h3 style="color:var(--mocha); font-family:'Literata', serif; font-size:1rem; margin-bottom:6px;">⏰ Διπλά διαμάντια το απόγευμα</h3>
+                <p class="ev-text">Κάθε μέρα <strong>15:00–17:00</strong> κάθε παραγγελία δίνει <strong>διπλά διαμάντια</strong> (2💎 για κάθε 1€).</p>
+            </div>
+
+            <div class="ev-sec">
+                <h3 style="color:var(--mocha); font-family:'Literata', serif; font-size:1rem; margin-bottom:6px;">👥 Σύστησε φίλο, κερδίστε και οι δύο</h3>
+                <p class="ev-text">Στείλε το link σου σε φίλο. Στην πρώτη του παραγγελία παίρνετε <strong>+5💎 εσύ και +5💎 εκείνος</strong>.</p>
+                <p class="ev-text" id="referralLinkText" style="word-break:break-all; font-size:0.8rem; margin-top:6px;"></p>
+                <button class="msg-btn" id="copyReferralBtn" type="button" style="margin:8px 0 4px; padding:10px;">📋 Αντίγραψε το link μου</button>
+            </div>
+
+            <div class="ev-sec">
+                <h3 style="color:var(--mocha); font-family:'Literata', serif; font-size:1rem; margin-bottom:6px;">🎂 Διαμάντια γενεθλίων</h3>
+                <p class="ev-text">Βάλε την ημερομηνία γενεθλίων σου και εκείνη τη μέρα θα πάρεις <strong>+10💎 δώρο</strong> με την παραγγελία σου.</p>
+                <div style="display:flex; gap:8px; margin-top:8px;">
+                    <input type="date" id="birthdayInput" style="flex:1; padding:9px; border-radius:8px; border:1px solid var(--line); font-family:inherit; font-size:16px;">
+                    <button class="redeem-btn" id="saveBirthdayBtn" type="button">Αποθήκευση</button>
+                </div>
+                <p class="ev-text" id="birthdayMsg" style="margin-top:6px; font-size:0.8rem;"></p>
             </div>
         </div>
     </div>
@@ -621,6 +652,9 @@
         <a class="tg-btn" href="https://t.me/coffeevolta_bot/app" target="_blank">Άνοιξε το eShop στο Telegram</a>
     </div>
 </section>
+
+<button id="repeatOrderBtn" type="button">🔁 Η συνήθης παραγγελία μου — βάλε την ξανά στο καλάθι</button>
+<div class="search-wrap"><input type="search" id="productSearch" placeholder="🔍 Ψάξε προϊόν… π.χ. freddo, κρέπα, μπύρα"></div>
 
 <nav class="cats">
     <div class="cats-inner" id="categoryNav">
@@ -644,6 +678,9 @@
     <p><a class="call-btn" href="tel:2431052032">📞 Κάλεσέ μας: 2431052032</a></p>
     <p>⏰ 06:00 – 22:00</p>
     <p>📣 <a href="https://t.me/kafevolta" target="_blank">t.me/kafevolta</a> — Νέα & Προσφορές</p>
+    <p style="margin-top:10px;"><a class="call-btn" href="https://www.google.com/maps/search/?api=1&query=%CE%9A%CE%B1%CF%86%CE%AD+%CE%92%CF%8C%CE%BB%CF%84%CE%B1+%CE%A6%CE%AE%CE%BA%CE%B7+%CE%A4%CF%81%CE%B9%CE%BA%CE%AC%CE%BB%CF%89%CE%BD" target="_blank">📍 Οδηγίες — πώς θα έρθεις</a></p>
+    <p style="margin-top:12px;">📲 Σκάναρε για παραγγελία από το κινητό σου</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=https%3A%2F%2Ft.me%2Fcoffeevolta_bot%2Fapp" alt="QR για το eShop Καφέ Βόλτα" width="150" height="150" style="background:#fff; border-radius:12px; padding:6px; margin-top:6px;" loading="lazy">
 </footer>
 
 <!-- ★ Αναδυόμενο παράθυρο Εκδηλώσεων -->
@@ -767,7 +804,7 @@
             <div class="discount-line" id="tipLine" style="display:none; color:var(--mocha);"><span>💖 Φιλοδώρημα</span><span id="tipValue"></span></div>
             <div class="totals"><span>Σύνολο</span><span id="cartTotal">0,00 €</span></div>
 
-            <div class="reward-note" id="rewardNote" style="display:none; font-size: 0.8rem; margin-bottom: 10px; color: #4d4336;">🎁 Θα κερδίσεις <strong id="earnedPoints">0</strong> 💎</div>
+            <div class="reward-note" id="rewardNote" style="display:none; font-size: 0.8rem; margin-bottom: 10px; color: #4d4336;">🎁 Θα κερδίσεις <strong id="earnedPoints">0</strong> 💎 <span id="doublePointsNote" style="display:none; color:#2e7d32; font-weight:800;">(⏰ διπλά διαμάντια 15:00–17:00!)</span></div>
             
             <div class="form-group">
                 <label style="display:flex; align-items:center; gap:8px; font-weight:700; color:var(--mocha); font-size:0.95rem; margin-bottom: 4px; cursor:pointer;">
@@ -785,6 +822,17 @@
                     <label style="font-weight:600; font-size:0.8rem; color:var(--mocha); margin-bottom:-4px;">Ώρα παράδοσης *</label>
                     <input type="time" id="treatTime">
 
+                    <span style="font-size:0.8rem; color:var(--mocha); font-weight:700;">Πώς θα το πάρει;</span>
+                    <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer;">
+                        <input type="radio" name="treatDelivery" value="pickup" checked style="width:16px; height:16px; accent-color:var(--mocha);">
+                        🏪 Θα περάσει να το πάρει από το κατάστημα
+                    </label>
+                    <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer;">
+                        <input type="radio" name="treatDelivery" value="delivery" style="width:16px; height:16px; accent-color:var(--mocha);">
+                        🛵 Παράδοση στη διεύθυνσή του
+                    </label>
+                    <input type="text" id="treatAddress" placeholder="Διεύθυνση παράδοσης *" style="display:none;">
+
                     <textarea id="treatMessage" placeholder="Ευχή / Μήνυμα (π.χ. Χρόνια πολλά!)" rows="2"></textarea>
                     
                     <span style="font-size:0.8rem; color:var(--mocha); font-weight:700; margin-top:8px;">Τρόπος Πληρωμής:</span>
@@ -798,12 +846,19 @@
                     </label>
                 </div>
 
-                <div id="customerFieldsTitle" style="font-weight:700; font-size:0.9rem; margin-top:10px; display:none;">👤 Στοιχεία αυτός που κερνάει</div>
+                <div id="customerFieldsTitle" style="font-weight:700; font-size:0.9rem; margin-top:10px; display:none;">👤 Στοιχεία αυτού που κερνάει</div>
 
                 <input type="text" id="nameField" placeholder="Το Ονοματεπώνυμό σου *">
                 <input type="tel" id="phoneField" placeholder="Το Τηλέφωνό σου *">
                 <textarea id="commentField" placeholder="Σχόλιο για την παραγγελία" rows="2"></textarea>
                 
+                <div id="alcoholConfirm" style="display:none; margin-bottom:12px; background:#fdecea; border:1px dashed #c62828; padding:10px; border-radius:8px;">
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; font-weight:700; color:#8a2f26; cursor:pointer;">
+                        <input type="checkbox" id="alcoholAgeCheck" style="width:20px; height:20px; accent-color:#c62828;">
+                        🔞 Επιβεβαιώνω ότι είμαι άνω των 18 ετών
+                    </label>
+                </div>
+
                 <div id="standardPayFields" style="margin-bottom: 12px; background: #f0f4f8; padding: 10px; border-radius: 8px; border: 1px dashed #90caf9;">
                     <span style="font-size:0.85rem; color:#1565c0; font-weight:700;">Τρόπος Πληρωμής (Παραλαβή από το κατάστημα):</span>
                     <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer; margin-top:6px;">
@@ -869,6 +924,54 @@
     const tgApp = window.Telegram?.WebApp;
     const tgUser = tgApp?.initDataUnsafe?.user;
     const isInTelegram = !!tgUser;
+
+    // ★★★ ΡΥΘΜΙΣΕΙΣ ΚΑΤΑΣΤΗΜΑΤΟΣ — άλλαξέ τες εύκολα από εδώ ★★★
+    const SHOP_CONFIG = {
+        openHour: 6, closeHour: 22,
+        doublePointsFrom: 15, doublePointsTo: 17,   // διπλά διαμάντια 15:00–17:00
+        referralBonus: 5, birthdayBonus: 10,
+        soldOut: [],                                  // π.χ. ['crepa-bueno', 'granita'] = εξαντλήθηκαν
+        specialHours: {                               // '2026-12-25': null = κλειστά, ή [9, 14] = 09:00–14:00
+            // '2026-12-25': null,
+            // '2027-01-01': [9, 14],
+        }
+    };
+    function validPhone(v) {
+        const d = String(v || '').replace(/[^0-9]/g, '').replace(/^30(?=\d{10}$)/, '');
+        return /^(2\d{9}|69\d{8})$/.test(d);
+    }
+    function pointsMultiplier(d = new Date()) {
+        const h = d.getHours();
+        return (h >= SHOP_CONFIG.doublePointsFrom && h < SHOP_CONFIG.doublePointsTo) ? 2 : 1;
+    }
+    function dateKey(d) {
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    }
+    function openHoursFor(d) {
+        const k = dateKey(d);
+        if (Object.prototype.hasOwnProperty.call(SHOP_CONFIG.specialHours, k)) return SHOP_CONFIG.specialHours[k];
+        return [SHOP_CONFIG.openHour, SHOP_CONFIG.closeHour];
+    }
+    // Σύσταση φίλου: κράτα ποιος τον έστειλε (start_param = ref_<id>)
+    const LS_REFERRER = 'kv_referrer', LS_BIRTHDAY = 'kv_birthday', LS_LAST_ORDER = 'kv_last_order';
+    (function captureReferrer() {
+        try {
+            const sp = window.Telegram?.WebApp?.initDataUnsafe?.start_param
+                || new URLSearchParams(location.search).get('tgWebAppStartParam') || '';
+            const m = String(sp).match(/^ref_(\d+)$/);
+            if (m && (!tgUser || String(tgUser.id) !== m[1])) localStorage.setItem(LS_REFERRER, m[1]);
+        } catch (e) {}
+    })();
+    function myReferralLink() {
+        return tgUser ? 'https://t.me/coffeevolta_bot/app?startapp=ref_' + tgUser.id
+                      : 'https://t.me/coffeevolta_bot/app';
+    }
+    function isBirthdayToday() {
+        const b = localStorage.getItem(LS_BIRTHDAY);
+        if (!b) return false;
+        const now = new Date();
+        return b.slice(5) === String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0');
+    }
 
     const PRODUCTS = [
         { id: 'ellinikos', n: "Ελληνικός Μονός", p: 1.50, cat: 'coffee', sugar: true },
@@ -1016,24 +1119,7 @@
         localStorage.setItem(LS_FAVS, JSON.stringify(favs));
     }
 
-    const crepeEndDate = new Date('2026-08-31T23:59:59');
-
-    function formatTimeDiff(ms) {
-        if (ms <= 0) return "Έληξε";
-        const d = Math.floor(ms / (1000 * 60 * 60 * 24));
-        const h = Math.floor((ms / (1000 * 60 * 60)) % 24);
-        const m = Math.floor((ms / 1000 / 60) % 60);
-        const s = Math.floor((ms / 1000) % 60);
-        return (d > 0 ? d + " μέρες, " : "") + h.toString().padStart(2, '0') + ":" + m.toString().padStart(2, '0') + ":" + s.toString().padStart(2, '0');
-    }
-
-    function updateTimers() {
-        const now = new Date().getTime();
-        const cTimer = document.getElementById('crepeTimer');
-        if (cTimer) cTimer.textContent = formatTimeDiff(crepeEndDate.getTime() - now);
-    }
-    setInterval(updateTimers, 1000);
-    updateTimers();
+    // ★ Crepe Times: μόνιμη προσφορά, χωρίς ημερομηνία λήξης.
 
     function loadData() {
         let savedName = localStorage.getItem(LS_NAME);
@@ -1071,6 +1157,7 @@
     }
 
     let currentCat = 'all';
+    let searchQuery = '';
 
     function buildPricelist() {
         const order = ['coffee', 'rofimata', 'crepe', 'icecream', 'soft', 'icetea', 'juice', 'alcohol'];
@@ -1144,7 +1231,7 @@
             const defaultText = 'Γεια! ☕ Μήπως ήρθε η ώρα να με κεράσεις έναν καφέ; Άνοιξε το eShop μας στο Telegram, διάλεξε ό,τι θες και κάνε μου την έκπληξη! 🎁👇';
             const finalMessage = userText !== '' ? userText : defaultText;
             const shareTitle = 'Καφέ Βόλτα — Κέρασε έναν φίλο!';
-            const shareUrl = 'https://t.me/coffeevolta_bot/app';
+            const shareUrl = myReferralLink();
             
             if (navigator.share) {
                 try {
@@ -1200,6 +1287,9 @@
         const comment = document.getElementById('bkComment').value.trim();
 
         if (!name || !phone) { alert('Συμπληρώστε ονοματεπώνυμο και τηλέφωνο'); return; }
+        if (!validPhone(phone)) { alert('📞 Το τηλέφωνο δεν φαίνεται σωστό. Βάλε 10 ψηφία, π.χ. 69xxxxxxxx'); return; }
+        if (!date || !time) { alert('📅 Συμπληρώστε ημερομηνία και ώρα εκδήλωσης'); return; }
+        if (new Date(date + 'T' + time) <= new Date()) { alert('📅 Η ημερομηνία/ώρα εκδήλωσης έχει περάσει. Διάλεξε μελλοντική.'); return; }
 
         const isTalk = type.startsWith('Ομιλία');
         const contact = tgUser ? (tgUser.username ? `\n💬 @${tgUser.username}` : `\n💬 <a href="tg://user?id=${tgUser.id}">Στείλε μήνυμα</a>`) : '';
@@ -1255,13 +1345,21 @@
             opts = `<div class="p-options"><div class="flavor-row"><select class="flv1">${fl}</select><select class="flv2">${fl}</select></div></div>`;
         }
         
+        const soldOut = SHOP_CONFIG.soldOut.includes(p.id);
+        if (soldOut) card.classList.add('soldout');
+        const PHOTOS = {
+            coffee: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=70',
+            crepe: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=70'
+        };
+        const photo = PHOTOS[p.cat] ? `<img class="p-img" src="${PHOTOS[p.cat]}" alt="${p.n}" loading="lazy" onerror="this.remove()">` : '';
         card.innerHTML = `
+            ${photo}
             <div class="p-header">
                 <div class="p-name">${p.n}</div>
                 <button class="fav-btn" data-id="${p.id}" title="Προσθήκη στα αγαπημένα">${isFav ? '❤️' : '🤍'}</button>
             </div>
-            ${opts}
-            <div class="p-foot"><div class="p-price">${euro(p.p)}</div><button class="add">+</button></div>`;
+            ${soldOut ? '<div class="soldout-tag">Εξαντλήθηκε σήμερα</div>' : opts}
+            <div class="p-foot"><div class="p-price">${euro(p.p)}</div><button class="add" ${soldOut ? 'disabled style="opacity:0.4"' : ''}>${soldOut ? '—' : '+'}</button></div>`;
         return card;
     }
 
@@ -1269,6 +1367,14 @@
     function renderProducts() {
         grid.innerHTML = '';
         const favs = getFavs();
+        if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            const items = PRODUCTS.filter(p => p.n.toLowerCase().includes(q));
+            if (!items.length) {
+                grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px 10px; color:#6b5d4d;">Δεν βρέθηκε προϊόν. Δοκίμασε άλλη λέξη 🙂</div>';
+            } else items.forEach(p => grid.appendChild(createProductCard(p, favs)));
+            return;
+        }
         
         if (currentCat === 'favorites') {
             const items = PRODUCTS.filter(p => favs.includes(p.id));
@@ -1421,6 +1527,10 @@
         if (step > 0) {
             if (cart.size === 0) { showToast('Πρόσθεσε πρώτα προϊόντα στο καλάθι'); return; }
             if (getPoints() - redeemedCostTotal() < r.cost) return;
+            if (redeemedValueTotal() + r.value > getEligibleSubtotal()) {
+                showToast('⚠️ Η έκπτωση είναι μεγαλύτερη από το καλάθι σου — θα έχανες διαμάντια! Πρόσθεσε προϊόντα (εκτός κρέπας/παγωτού) πρώτα.');
+                return;
+            }
             redeemed.set(id, qty + 1);
             showToast(`🎁 «${r.name}» προστέθηκε στα δώρα`);
         } else {
@@ -1429,12 +1539,22 @@
         updateCart();
     };
 
-    function isOpen() {
-        const h = new Date().getHours();
-        return h >= 6 && h < 22;
+    function isOpen(d = new Date()) {
+        const hrs = openHoursFor(d);
+        if (!hrs) return false;
+        const h = d.getHours();
+        return h >= hrs[0] && h < hrs[1];
+    }
+    function openHoursText(d = new Date()) {
+        const hrs = openHoursFor(d);
+        if (!hrs) return 'σήμερα είμαστε κλειστά';
+        return String(hrs[0]).padStart(2,'0') + ':00 – ' + String(hrs[1]).padStart(2,'0') + ':00';
     }
     function refreshOpenState() {
-        document.getElementById('closedBanner').style.display = isOpen() ? 'none' : 'block';
+        const banner = document.getElementById('closedBanner');
+        banner.style.display = isOpen() ? 'none' : 'block';
+        const inner = banner.querySelector('.closed-banner-inner');
+        if (inner) inner.textContent = '🌙 Είμαστε κλειστά αυτή τη στιγμή. Ωράριο παραγγελιών: ' + openHoursText() + '. Μπορείς να δεις τον κατάλογο — οι παραγγελίες ενεργοποιούνται όταν ανοίξουμε!';
     }
 
     function updateCart() {
@@ -1458,7 +1578,7 @@
         for(let i=0; i < cSets * 3; i++) pointsDeduction += crepeItems[i];
         
         const eligibleForPoints = Math.max(0, subtotal - pointsDeduction - rewardDiscount);
-        const earned = Math.round(eligibleForPoints * 10) / 10;
+        const earned = Math.round(eligibleForPoints * pointsMultiplier() * 10) / 10;
 
         document.getElementById('cartCount').textContent = count;
         
@@ -1494,7 +1614,7 @@
             checkoutBtn.disabled = count === 0 || (!isOpen() && !isTreatChecked);
             checkoutBtn.textContent = (isOpen() || isTreatChecked) 
                 ? (needsPaymentStep ? 'Συνέχεια για πληρωμή' : 'Ολοκλήρωση παραγγελίας') 
-                : 'Κλειστά τώρα (06:00–22:00)';
+                : 'Κλειστά τώρα (' + openHoursText() + ')';
         }
 
         const dLine = document.getElementById('discountLine');
@@ -1526,6 +1646,11 @@
         }
 
         document.getElementById('earnedPoints').textContent = earned % 1 === 0 ? earned : earned.toFixed(1);
+        const dbl = document.getElementById('doublePointsNote');
+        if (dbl) dbl.style.display = pointsMultiplier() === 2 ? 'inline' : 'none';
+        const hasAlcohol = [...cart.values()].some(v => v.prod.cat === 'alcohol');
+        const alcBox = document.getElementById('alcoholConfirm');
+        if (alcBox) alcBox.style.display = hasAlcohol ? 'block' : 'none';
         document.getElementById('rewardNote').style.display = (count > 0 && earned > 0) ? 'block' : 'none';
 
         renderRewards();
@@ -1538,6 +1663,9 @@
             hintsHtml += `<div class="cart-hint">💡 Πρόσθεσε ${rem} ακόμα κρέπ${rem===1?'α':'ες'} (με έξτρα) για 1 ΔΩΡΟ!</div>`;
         }
         
+        if (redeemedValueTotal() > rewardDiscount && redeemedValueTotal() > 0) {
+            hintsHtml += `<div class="cart-hint">⚠️ Η έκπτωση από διαμάντια είναι μεγαλύτερη από τα προϊόντα που τη δέχονται — μέρος της θα χαθεί. Μείωσε την εξαργύρωση ή πρόσθεσε προϊόντα.</div>`;
+        }
         if (hintsHtml) {
             html += `<div style="margin-bottom:12px;">${hintsHtml}</div>`;
         }
@@ -1605,13 +1733,23 @@
         btn.style.background = '#f57c00';
         showToast('Παρακαλώ περιμένετε να ελέγξουμε την πληρωμή.');
 
+        let checkAttempts = 0;
         const checkInterval = setInterval(async () => {
+            checkAttempts++;
+            if (checkAttempts > 120) {  // ~10 λεπτά
+                clearInterval(checkInterval);
+                btn.disabled = false;
+                btn.textContent = '⏳ Δεν ήρθε ακόμα επιβεβαίωση — πάτα ξανά ή κάλεσέ μας';
+                btn.style.background = '#f57c00';
+                return;
+            }
             try {
                 const response = await fetch(`${WORKER_URL}/status?id=${window.currentOrderId}`);
                 const data = await response.json();
                 
                 if (data.status === 'approved') {
                     clearInterval(checkInterval);
+                    if (typeof window._pendingPoints === 'number') { setPoints(window._pendingPoints); window._pendingPoints = null; }
                     btn.disabled = false;
                     btn.textContent = '✔️ Η παραγγελία επιβεβαιώθηκε!';
                     btn.style.background = '#1b5e20';
@@ -1623,6 +1761,7 @@
                     };
                 } else if (data.status === 'rejected') {
                     clearInterval(checkInterval);
+                    window._pendingPoints = null;
                     btn.textContent = '❌ Η πληρωμή δεν επιβεβαιώθηκε';
                     btn.style.background = '#c62828';
                     showToast('Η παραγγελία ακυρώθηκε από το κατάστημα.');
@@ -1661,6 +1800,10 @@
         const phone = document.getElementById('phoneField').value.trim();
         
         if (!name || !phone) { alert('Συμπληρώστε το ονοματεπώνυμο και το τηλέφωνό σας!'); return; }
+        if (!validPhone(phone)) { alert('📞 Το τηλέφωνό σου δεν φαίνεται σωστό. Βάλε 10 ψηφία, π.χ. 69xxxxxxxx'); return; }
+        if ([...cart.values()].some(v => v.prod.cat === 'alcohol') && !document.getElementById('alcoholAgeCheck').checked) {
+            alert('🔞 Για ποτά/μπύρες πρέπει να επιβεβαιώσεις ότι είσαι άνω των 18 ετών.'); return;
+        }
         
         let treatText = '';
         let treatReceiptText = '';
@@ -1673,12 +1816,21 @@
             const tMsg = document.getElementById('treatMessage').value.trim();
             
             if (!tName || !tPhone) { alert('Συμπληρώστε το όνομα και το τηλέφωνο του παραλήπτη για το κέρασμα!'); return; }
+            if (!validPhone(tPhone)) { alert('📞 Το τηλέφωνο του παραλήπτη δεν φαίνεται σωστό (10 ψηφία).'); return; }
             if (!tDate || !tTime) { alert('Συμπληρώστε την ημερομηνία και ώρα παράδοσης για το κέρασμα!'); return; }
+            const treatWhen = new Date(tDate + 'T' + tTime);
+            if (treatWhen <= new Date()) { alert('📅 Η ημερομηνία/ώρα κεράσματος έχει περάσει. Διάλεξε μελλοντική.'); return; }
+            if (!isOpen(treatWhen)) { alert('🌙 Εκείνη την ώρα είμαστε κλειστά (' + openHoursText(treatWhen) + '). Διάλεξε άλλη ώρα.'); return; }
+            const tDelivery = document.querySelector('input[name="treatDelivery"]:checked')?.value || 'pickup';
+            const tAddress = document.getElementById('treatAddress').value.trim();
+            if (tDelivery === 'delivery' && !tAddress) { alert('🛵 Συμπλήρωσε τη διεύθυνση παράδοσης για το κέρασμα!'); return; }
+            const tDeliveryText = tDelivery === 'delivery' ? ('🛵 Παράδοση: ' + tAddress) : '🏪 Παραλαβή από το κατάστημα';
+            window._treatDelivery = { type: tDelivery, address: tAddress };
             
             const formattedDate = tDate ? new Date(tDate + 'T00:00').toLocaleDateString('el-GR') : '-';
             
-            treatText = `\n\n🎁 <b>ΠΑΡΑΛΗΠΤΗΣ (Κερνιέται):</b>\nΌνομα: ${tName}\nΤηλέφωνο: ${tPhone}\n📅 Ημερομηνία παράδοσης: ${formattedDate}\n⏰ Ώρα παράδοσης: ${tTime}\nΕυχή: ${tMsg || '-'}\n💳 <b>Τρόπος Πληρωμής:</b> ${payMethod.toUpperCase()}`;
-            treatReceiptText = `\n🎁 <b>Κέρασμα σε:</b> ${tName} (${tPhone})\n📅 Παράδοση: ${formattedDate} ${tTime}\n💬 <b>Μήνυμα:</b> ${tMsg || '-'}`;
+            treatText = `\n\n🎁 <b>ΠΑΡΑΛΗΠΤΗΣ (Κερνιέται):</b>\nΌνομα: ${tName}\nΤηλέφωνο: ${tPhone}\n${tDeliveryText}\n📅 Ημερομηνία: ${formattedDate}\n⏰ Ώρα: ${tTime}\nΕυχή: ${tMsg || '-'}\n💳 <b>Τρόπος Πληρωμής:</b> ${payMethod.toUpperCase()}`;
+            treatReceiptText = `\n🎁 <b>Κέρασμα σε:</b> ${tName} (${tPhone})\n${tDeliveryText}\n📅 ${formattedDate} ${tTime}\n💬 <b>Μήνυμα:</b> ${tMsg || '-'}`;
         }
 
         const btn = document.getElementById('checkout');
@@ -1706,7 +1858,9 @@
         for(let i=0; i < cSets * 3; i++) pointsDeduction += crepeItems[i];
         
         const eligibleForPoints = Math.max(0, subtotal - pointsDeduction - rewardDiscount);
-        const earned = Math.round(eligibleForPoints * 10) / 10;
+        const earned = Math.round(eligibleForPoints * pointsMultiplier() * 10) / 10;
+        const birthdayBonus = isBirthdayToday() ? SHOP_CONFIG.birthdayBonus : 0;
+        const totalEarned = earned + birthdayBonus;
         
         const redeemedCost = redeemedCostTotal();
         const gifts = redeemedList();
@@ -1732,9 +1886,9 @@
             ? `\n🎁 <b>Δώρα:</b> ${gifts.map(g => `${g.qty}x ${g.name}`).join(', ')} (−${euro(rewardDiscount)}, −${redeemedCost} 💎)`
             : '';
 
-        const newTotalPoints = getPoints() - redeemedCost + earned;
+        const newTotalPoints = getPoints() - redeemedCost + totalEarned;
         const formattedNewTotal = newTotalPoints % 1 === 0 ? newTotalPoints : newTotalPoints.toFixed(1);
-        const formattedEarned = earned % 1 === 0 ? earned : earned.toFixed(1);
+        const formattedEarned = totalEarned % 1 === 0 ? totalEarned : totalEarned.toFixed(1);
 
         const methodText = payMethod === 'revolut' ? 'REVOLUT' : 'IRIS';
         
@@ -1754,11 +1908,20 @@
             text: fullOrderMessage,
             customerId: tgUser?.id || null,
             receipt: receipt,
-            earned: earned,
+            earned: totalEarned,
             redeemedCost: redeemedCost,
             customerName: customerName,
             phone: phone,
-            username: tgUser?.username || ''
+            username: tgUser?.username || '',
+            // Δομημένα στοιχεία ώστε ο server να ξαναϋπολογίζει σύνολο & διαμάντια μόνος του:
+            items: [...cart.values()].map(v => ({ id: v.prod.id, qty: v.qty, extra: v.extra || 0, sugar: v.sugar || null, desc: v.desc || v.extrasDesc || null })),
+            freeCrepes: fcCheckout,
+            subtotal: subtotal, rewardDiscount: rewardDiscount, tip: tipAmount, total: totalAmount,
+            pointsMultiplier: pointsMultiplier(), birthdayBonus: birthdayBonus,
+            referrerId: localStorage.getItem(LS_REFERRER) || null,
+            isTreat: isTreat, treatDelivery: window._treatDelivery || null,
+            payMethod: isTreat ? payMethod : stdPayMethod,
+            initData: window.Telegram?.WebApp?.initData || null
         });
 
         if (groupResult.success) {
@@ -1766,7 +1929,20 @@
             window.currentOrderId = groupResult.orderId;
             
             const finalPts = (typeof groupResult.points === 'number') ? groupResult.points : newTotalPoints;
-            setPoints(finalPts);
+            try {
+                localStorage.setItem(LS_LAST_ORDER, JSON.stringify([...cart.entries()].map(([key, v]) => ({
+                    key, qty: v.qty, prodId: v.prod.id, extra: v.extra || 0,
+                    extrasDesc: v.extrasDesc || '', desc: v.desc || '', sugar: v.sugar || null
+                }))));
+                const rb = document.getElementById('repeatOrderBtn');
+                if (rb) rb.style.display = 'block';
+            } catch (e) {}
+            if (requiresPaymentStep) {
+                // Τα διαμάντια μπαίνουν ΜΟΝΟ όταν το κατάστημα επιβεβαιώσει την πληρωμή.
+                window._pendingPoints = finalPts;
+            } else {
+                setPoints(finalPts);
+            }
             cart.clear();
             redeemed.clear();
             updateCart();
@@ -1944,6 +2120,68 @@
         });
     });
 
+    // Αναζήτηση προϊόντων
+    document.getElementById('productSearch').addEventListener('input', function() {
+        searchQuery = this.value.trim();
+        renderProducts();
+    });
+    // Η συνήθης παραγγελία μου
+    (function initRepeat() {
+        const rb = document.getElementById('repeatOrderBtn');
+        if (!rb) return;
+        if (localStorage.getItem(LS_LAST_ORDER)) rb.style.display = 'block';
+        rb.onclick = () => {
+            try {
+                const items = JSON.parse(localStorage.getItem(LS_LAST_ORDER) || '[]');
+                if (!items.length) { showToast('Δεν υπάρχει προηγούμενη παραγγελία'); return; }
+                items.forEach(it => {
+                    const prod = PRODUCTS.find(p => p.id === it.prodId);
+                    if (!prod || SHOP_CONFIG.soldOut.includes(prod.id)) return;
+                    const existing = cart.get(it.key);
+                    if (existing) existing.qty += it.qty;
+                    else cart.set(it.key, { qty: it.qty, prod, extra: it.extra || 0, extrasDesc: it.extrasDesc || '', desc: it.desc || '', sugar: it.sugar || null });
+                });
+                updateCart();
+                showToast('🔁 Η συνήθης παραγγελία μπήκε στο καλάθι!');
+                openModal('drawer', true);
+            } catch (e) { showToast('Δεν μπόρεσα να φορτώσω την προηγούμενη παραγγελία'); }
+        };
+    })();
+    // Link σύστασης φίλου
+    (function initReferral() {
+        const el = document.getElementById('referralLinkText');
+        if (el) el.textContent = myReferralLink();
+        const btn = document.getElementById('copyReferralBtn');
+        if (btn) btn.onclick = () => {
+            navigator.clipboard.writeText(myReferralLink())
+                .then(() => showToast('📋 Το link σου αντιγράφηκε! Στείλτο σε φίλο.'))
+                .catch(() => showToast('Αντίγραψε το link από πάνω με το χέρι'));
+        };
+    })();
+    // Γενέθλια
+    (function initBirthday() {
+        const inp = document.getElementById('birthdayInput');
+        const msg = document.getElementById('birthdayMsg');
+        if (!inp) return;
+        inp.value = localStorage.getItem(LS_BIRTHDAY) || '';
+        if (isBirthdayToday() && msg) msg.textContent = '🎉 Χρόνια πολλά! Σήμερα παίρνεις +10💎 με την παραγγελία σου!';
+        document.getElementById('saveBirthdayBtn').onclick = () => {
+            if (!inp.value) { showToast('Βάλε ημερομηνία γενεθλίων'); return; }
+            localStorage.setItem(LS_BIRTHDAY, inp.value);
+            if (msg) msg.textContent = isBirthdayToday()
+                ? '🎉 Χρόνια πολλά! Σήμερα παίρνεις +10💎 με την παραγγελία σου!'
+                : '✅ Αποθηκεύτηκε! Τη μέρα των γενεθλίων σου θα πάρεις +10💎.';
+            showToast('🎂 Τα γενέθλιά σου αποθηκεύτηκαν');
+        };
+    })();
+    // Κέρασμα: διεύθυνση μόνο όταν είναι παράδοση
+    document.querySelectorAll('input[name="treatDelivery"]').forEach(r => {
+        r.addEventListener('change', () => {
+            document.getElementById('treatAddress').style.display =
+                document.querySelector('input[name="treatDelivery"]:checked')?.value === 'delivery' ? 'block' : 'none';
+        });
+    });
+
     loadData();
     renderProducts();
     updateCart();
@@ -2114,6 +2352,7 @@
 
         /* ================= SPEECH BUBBLE ================= */
         function showSpeech(text, duration) {
+            if (document.body.classList.contains('no-scroll')) return;
             if (speechTimer) clearTimeout(speechTimer);
             speechText.innerText = text;
             speechEl.style.marginLeft = '0px';
@@ -2533,7 +2772,7 @@
             "Καλώς ήρθατε στο Καφέ Βόλτα! ☕ Είμαι η Aziram, πώς μπορώ να σας εξυπηρετήσω;",
             "Κάθε παραγγελία σου χαρίζει διαμάντια: 1€ = 1💎 και δεν μηδενίζονται ποτέ! 💎",
             "Μάζεψε διαμάντια και εξαργύρωσέ τα σε εκπτώσεις 2,50€ ή 4,00€! Δες τις Προσφορές! 📣",
-            "Το Crepe Times λήγει 31 Αυγούστου, μην το χάσεις! ⏳",
+            "Το Crepe Times ισχύει μόνιμα, χωρίς ημερομηνία λήξης! 🥞♾️",
             "3 κρέπες = ΔΩΡΟ 1 ακόμα κρέπα Σοκολάτα-Μπισκότο! 🥞🎁",
             "Θέλετε να κεράσετε έναν φίλο; Μπείτε στο καλάθι και επιλέξτε 'κέρασμα'! 🎁",
             "Κλείσε παιδικό πάρτυ γενεθλίων σε δικό μας εξωτερικό χώρο με γκαζόν, κούνιες και τραμπολίνο! 🎈",
@@ -2545,7 +2784,7 @@
         const INTRO_SEQUENCE = [
             "Καλώς ήρθατε στο Καφέ Βόλτα! ☕ Είμαι η Aziram, πώς μπορώ να σας εξυπηρετήσω;",
             "Μάζεψε διαμάντια και εξαργύρωσέ τα σε εκπτώσεις 2,50€ ή 4,00€! Δες τις Προσφορές! 📣",
-            "Το Crepe Times λήγει 31 Αυγούστου, μην το χάσεις! ⏳",
+            "Το Crepe Times ισχύει μόνιμα, χωρίς ημερομηνία λήξης! 🥞♾️",
             "Κλείσε παιδικό πάρτυ γενεθλίων σε δικό μας εξωτερικό χώρο με γκαζόν, κούνιες και τραμπολίνο! 🎈",
             "Θέλετε να κεράσετε έναν φίλο; Μπείτε στο καλάθι και επιλέξτε 'κέρασμα'! 🎁",
             "Κάνε κλικ επάνω μου για να συζητήσουμε μέσα από το Chat Bot! 💬"
